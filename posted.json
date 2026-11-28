@@ -1409,7 +1409,19 @@
   "theme": "night",
   "held": "dream-lofi",
   "texture": "tex-softkeys",
-  "posted_at": "2026-11-27T09:33:54+00:00"
+  "posted_at": "2026-11-27T09:33:54+00:00",
+  "youtube": {
+   "id": "N-xN6gpz2xs",
+   "url": "https://youtube.com/shorts/N-xN6gpz2xs",
+   "via": "chrome",
+   "posted_at": "2026-11-27"
+  },
+  "tiktok": {
+   "publish_id": "7712782783072046358",
+   "url": "https://www.tiktok.com/@chordsthatmove/video/7712782783072046358",
+   "via": "chrome",
+   "posted_at": "2026-11-27"
+  }
  },
  {
   "episode": 69,
@@ -1418,6 +1430,18 @@
   "via": "chrome",
   "ig_shortcode": "DgSuG41h8Z6",
   "permalink": "https://www.instagram.com/reel/DgSuG41h8Z6/",
-  "posted_at": "2026-11-28T16:49:07+00:00"
+  "posted_at": "2026-11-28T16:49:07+00:00",
+  "youtube": {
+   "id": "qNN9X7SNvW4",
+   "url": "https://youtube.com/shorts/qNN9X7SNvW4",
+   "via": "chrome",
+   "posted_at": "2026-11-28"
+  },
+  "tiktok": {
+   "publish_id": "7713270192041757974",
+   "url": "https://www.tiktok.com/@chordsthatmove/video/7713270192041757974",
+   "via": "chrome",
+   "posted_at": "2026-11-28"
+  }
  }
 ]
