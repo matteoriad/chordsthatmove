@@ -1,0 +1,185 @@
+{
+ "title": "Winter lights",
+ "artist": "Jam over this",
+ "key": "G major",
+ "bpm": 88,
+ "episode": 96,
+ "jam": true,
+ "stretch": 1,
+ "accent": "#FF7AA8",
+ "handle": "@chordsthatmove",
+ "hook": "Four *cozy* chords in G. Jam along.",
+ "hook_focus": 1,
+ "cover_text": "Four *cozy* chords in G",
+ "scale": "G major pentatonic",
+ "scale_notes": [
+  "G",
+  "A",
+  "B",
+  "D",
+  "E"
+ ],
+ "loop": [
+  {
+   "name": "Gmaj7",
+   "bars": 1
+  },
+  {
+   "name": "Em7",
+   "bars": 1
+  },
+  {
+   "name": "Am7",
+   "bars": 1
+  },
+  {
+   "name": "D7",
+   "bars": 1
+  }
+ ],
+ "question": "Post your jam and tag @chordsthatmove 🎹",
+ "hashtag": "jamtrack",
+ "explain": [
+  0,
+  7,
+  8
+ ],
+ "chords": [
+  {
+   "name": "Gmaj7",
+   "roman": "Imaj7",
+   "tag": "jam",
+   "bars": 1,
+   "text": "Scale: *G major pentatonic*. Any of *G A B D E* works.",
+   "notes": [
+    "G2",
+    "G3",
+    "B3",
+    "D4",
+    "F#4",
+    "D5"
+   ]
+  },
+  {
+   "name": "Em7",
+   "roman": "vi7",
+   "tag": "jam",
+   "bars": 1,
+   "text": "Over *Em7*, land on *E G B D*.",
+   "notes": [
+    "E2",
+    "G3",
+    "B3",
+    "D4",
+    "E4",
+    "B4"
+   ]
+  },
+  {
+   "name": "Am7",
+   "roman": "ii7",
+   "tag": "jam",
+   "bars": 1,
+   "text": "Over *Am7*, land on *A C E G*.",
+   "notes": [
+    "A2",
+    "G3",
+    "A3",
+    "C4",
+    "E4",
+    "A4"
+   ]
+  },
+  {
+   "name": "D7",
+   "roman": "V7",
+   "tag": "jam",
+   "bars": 1,
+   "text": "Over *D7*, land on *D F♯ A C*.",
+   "notes": [
+    "D3",
+    "A3",
+    "C4",
+    "D4",
+    "F#4",
+    "A4"
+   ]
+  },
+  {
+   "name": "Gmaj7",
+   "roman": "Imaj7",
+   "tag": "jam",
+   "bars": 1,
+   "text": "Over *Gmaj7*, land on *G B D F♯*.",
+   "notes": [
+    "G2",
+    "G3",
+    "B3",
+    "D4",
+    "F#4",
+    "D5"
+   ]
+  },
+  {
+   "name": "Em7",
+   "roman": "vi7",
+   "tag": "jam",
+   "bars": 1,
+   "text": "Over *Em7*, land on *E G B D*.",
+   "notes": [
+    "E2",
+    "G3",
+    "B3",
+    "D4",
+    "E4",
+    "B4"
+   ]
+  },
+  {
+   "name": "Am7",
+   "roman": "ii7",
+   "tag": "jam",
+   "bars": 1,
+   "text": "Over *Am7*, land on *A C E G*.",
+   "notes": [
+    "A2",
+    "G3",
+    "A3",
+    "C4",
+    "E4",
+    "A4"
+   ]
+  },
+  {
+   "name": "D7",
+   "roman": "V7",
+   "tag": "jam",
+   "bars": 1,
+   "text": "Your turn. *Build your own* jam → link in bio.",
+   "notes": [
+    "D3",
+    "A3",
+    "C4",
+    "D4",
+    "F#4",
+    "A4"
+   ]
+  },
+  {
+   "name": "Gmaj7",
+   "roman": "Imaj7",
+   "tag": "home",
+   "bars": 1,
+   "ending": true,
+   "text": "Back home. Again? *Hit replay.*",
+   "notes": [
+    "G2",
+    "G3",
+    "B3",
+    "D4",
+    "F#4",
+    "D5"
+   ]
+  }
+ ]
+}
