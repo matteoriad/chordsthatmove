@@ -174,8 +174,9 @@ including Church organ. Textures rotate Marimba, Harp, Soft keys and Synth pluck
 under the chords (none on Granular haze). "Breath" is layered quietly on top of Lush, Analog, Dream
 pad and Granular haze for slow or minor songs. Override per sketch with `"sound": "dream-vapor"` or
 `"texture": "tex-harp"` / `"none"`. The glide follows the chord length and mood (`"glide"` overrides).
-`"unison": true` starts the upper voices on one note (the middle voice of the first chord) and fans
-them out into the chord, once at the very start (not on the repeat); the jam link then carries
+`"unison": true` adds a 2-beat lead-in before the first chord: the upper voices start on one note
+(the middle voice of the first chord) and fan out, arriving on the first downbeat; the bass and the
+arpeggio come in with the chord. Once at the start, never on repeats. The jam link then carries
 `u=1` so the tool does the same.
 `posted.json` records each reel's sound and texture, and the Monday report compares them.
 Audition everything: `python3 sounds/catalog.py OUTDIR`.

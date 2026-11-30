@@ -40,7 +40,7 @@ def use(song, n=None):
     N = n or int(song.total * SR)
     T = np.arange(N) / SR
     END = song.end
-    STARTS = np.array(song.starts)
+    STARTS = np.array(getattr(song, "sound_starts", song.starts))   # a lead-in belongs to the first chord
     since = np.zeros(N); clen = np.zeros(N)
     for i, st in enumerate(STARTS):
         en = STARTS[i + 1] if i + 1 < len(STARTS) else END

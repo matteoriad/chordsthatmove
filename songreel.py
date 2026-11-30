@@ -25,6 +25,7 @@ import samples  # noqa: E402  (your recorded sound packs)
 
 W, H, FPS, SR = 1080, 1920, 30, 44100
 LEAD_IN, TAIL = 0.4, 2.8
+INTRO_BEATS, INTRO_HOLD = 2, 0.5   # "unison" lead-in: 2 beats, the first half beat on one note
 GLIDE = 0.24                      # seconds, centred on each chord change
 PX_PER_SEC = 150
 PLAYHEAD_X = 330
@@ -58,14 +59,19 @@ class Song:
     def __init__(self, spec):
         self.spec = spec
         self.beat = 60 / spec["bpm"]
-        self.starts, t = [], LEAD_IN
+        self.nv = len(spec["chords"][0]["notes"])
+        # "unison": a 2-beat lead-in before the first chord, where the voices fan out from one note
+        self.t0 = LEAD_IN   # when the sound starts (= the first chord, unless there is a lead-in)
+        self.intro = INTRO_BEATS * self.beat if spec.get("unison") and self.nv >= 3 else 0.0
+        self.starts, t = [], LEAD_IN + self.intro
         for c in spec["chords"]:
             self.starts.append(t)
             t += c["beats"] * self.beat
         self.end = t
         self.total = t + TAIL
-        self.hook_end = LEAD_IN + spec.get("hook_beats", 4) * self.beat if spec.get("hook") else 0
-        self.nv = len(spec["chords"][0]["notes"])
+        self.hook_end = self.starts[0] + spec.get("hook_beats", 4) * self.beat if spec.get("hook") else 0
+        # synth envelopes treat the lead-in as part of the first chord
+        self.sound_starts = [self.t0] + self.starts[1:]
         assert all(len(c["notes"]) == self.nv for c in spec["chords"]), "same note count per chord"
         self.pitch = np.array([[midi(n) for n in c["notes"]] for c in spec["chords"]], float)
         self.arp = self.arp_events()
@@ -85,19 +91,19 @@ class Song:
         u = self.unison()
         if u and v >= 1:
             note, hold, glide = u
-            x = np.clip((ts - self.starts[0] - hold) / glide, 0, 1)
+            x = np.clip((ts - self.t0 - hold) / glide, 0, 1)
             p += (note - self.pitch[0, v]) * (1 - x * x * (3 - 2 * x))
         return p
 
     def unison(self):
-        """spec["unison"]: the upper voices start on one note (the middle voice of the first chord)
-        and fan out into the chord over the first chord, once at the very start (not on repeats).
-        Returns (midi, hold seconds, glide seconds) or None. Same rule as the jam app
-        (src/lib/jam/unison.ts): hold min(0.5, 0.15 × beats) beats, glide min(2, 0.6 × beats) beats."""
-        if not self.spec.get("unison") or self.nv < 3: return None
-        b0 = self.spec["chords"][0]["beats"]
+        """spec["unison"]: a lead-in of INTRO_BEATS before the first chord. The upper voices start
+        on one note (the middle voice of the first chord), hold for half a beat and fan out into the
+        chord, arriving on its downbeat; the bass and the arpeggio come in with the chord. Once at
+        the very start, never on repeats. Returns (midi, hold seconds, glide seconds) or None.
+        Same rule as the jam app (src/lib/jam/unison.ts)."""
+        if not self.intro: return None
         mid = 1 + (self.nv - 1) // 2
-        return (float(self.pitch[0, mid]), min(0.5, 0.15 * b0) * self.beat, min(2.0, 0.6 * b0) * self.beat)
+        return (float(self.pitch[0, mid]), INTRO_HOLD * self.beat, (INTRO_BEATS - INTRO_HOLD) * self.beat)
 
     def arp_events(self):
         """16th-note arpeggio: (time, voice, midi, accent). Bass an octave up, then up and down the chord."""
@@ -105,8 +111,8 @@ class Song:
         pattern = [(0, 12)] + [(v, 0) for v in up] + [(1, 12)] + [(v, 0) for v in reversed(up)]
         step, ev, k = self.beat / 4, [], 0
         rng = np.random.default_rng(sum(map(ord, self.spec["title"])))
-        while LEAD_IN + k * step < self.end - 1e-6:
-            t = LEAD_IN + k * step
+        while self.starts[0] + k * step < self.end - 1e-6:
+            t = self.starts[0] + k * step
             v, octv = pattern[k % len(pattern)]
             ci = self.chord_at(t)
             # soft by default, with the odd random louder note
@@ -295,20 +301,21 @@ def synth(song, path):
     rng = np.random.default_rng(1)
     rel = 1.0
     tt = np.arange(n) / SR
-    s0, e0 = song.starts[0], song.end
+    s0, e0 = song.t0, song.end
     env = np.clip((tt - s0) / 0.12, 0, 1) * np.where(tt < e0, 1.0, np.exp(-(tt - e0) / (rel / 4)))
+    bass_env = env * np.clip((tt - song.starts[0]) / 0.12, 0, 1)   # the bass waits out a lead-in
     for v in range(song.nv):
         f = 440 * 2 ** ((song.voice_curve(v, tt) - 69) / 12)
         cyc = np.cumsum(f) / SR
         if v == 0:
             w = np.sin(2 * np.pi * cyc) + 0.3 * (2 * (cyc % 1) - 1)
-            bass += 0.7 * w * env   # +3 dB since 2026-11-23 (Matteo: bass louder)
+            bass += 0.7 * w * bass_env   # +3 dB since 2026-11-23 (Matteo: bass louder)
         else:
             w = sum(2 * ((cyc * 2 ** (d / 1200) + rng.random()) % 1) - 1 for d in (-8, 0, 7))
             pad += 0.12 * w * env
     # pad ducks on every beat so the arp punches through
     ph = ((tt - LEAD_IN) / song.beat) % 1
-    pad *= 1 - 0.15 * np.exp(-ph * 5) * (tt > LEAD_IN)
+    pad *= 1 - 0.15 * np.exp(-ph * 5) * (tt > song.starts[0])
     # your own recorded sound replaces the saw pad (sounds/samples.py; "sound" in the episode)
     pad_pack = samples.load(song.spec.get("sound") or samples.default("pad"))
     if pad_pack:
@@ -332,12 +339,12 @@ def synth(song, path):
         print(f"sound: {picked['held']}{' + breath' if picked['breath'] else ''} · texture: {picked['texture']}", flush=True)
     if STYLE == "lush" and not pad_pack:
         mid, side = 0.5 * (L_ + R_), 0.5 * (L_ - R_)   # natural width: still safe on mono phone speakers
-        duck = 1 - 0.05 * np.exp(-ph * 5) * (tt > LEAD_IN)   # a much lighter pump than the classic pad
+        duck = 1 - 0.05 * np.exp(-ph * 5) * (tt > song.starts[0])   # a much lighter pump than the classic pad
         gain = rms(pad) / rms(mid) * PROFILES[profile]["pad"]   # same loudness as the classic pad
         pads = [(mid + side) * duck * gain, (mid - side) * duck * gain]
         pad = mid * duck * gain
     bass = signal.sosfilt(signal.butter(3, 360, "low", fs=SR, output="sos"), bass)
-    bass *= 1 - 0.12 * np.exp(-ph * 5) * (tt > LEAD_IN)
+    bass *= 1 - 0.12 * np.exp(-ph * 5) * (tt > song.starts[0])
     arp_pack = samples.load(song.spec.get("arp_sound") or samples.default("arp"))
     arp = samples.arp(song, arp_pack, n) if arp_pack else arp_layer(song, n)
     if arp_pack: log_sound("arp", arp_pack)
