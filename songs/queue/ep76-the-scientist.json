@@ -3,6 +3,7 @@
  "artist": "Coldplay",
  "key": "F major",
  "bpm": 73,
+ "unison": true,
  "episode": 76,
  "accent": "#FF7AA8",
  "handle": "@chordsthatmove",

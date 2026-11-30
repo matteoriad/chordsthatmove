@@ -3,6 +3,7 @@
  "artist": "Ed Sheeran",
  "key": "Ab major",
  "bpm": 63,
+ "unison": true,
  "episode": 88,
  "accent": "#FF7AA8",
  "handle": "@chordsthatmove",

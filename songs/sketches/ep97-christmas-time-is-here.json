@@ -3,6 +3,7 @@
  "artist": "Vince Guaraldi",
  "key": "F major",
  "bpm": 72,
+ "unison": true,
  "beats_per_bar": 3,
  "episode": 97,
  "accent": "#FF7AA8",

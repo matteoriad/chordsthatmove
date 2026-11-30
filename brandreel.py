@@ -380,6 +380,8 @@ class Reel:
         self.voice_cols = [VOICES[min(i, 3)] if s.nv <= 4 else VOICES6[i % 6] for i in range(s.nv)]
         # which voices move into each chord
         self.moved = [np.zeros(s.nv, bool)] + [s.pitch[i] != s.pitch[i - 1] for i in range(1, len(s.starts))]
+        if s.unison():   # one-note start: the upper voices fan out into the first chord
+            self.moved[0] = np.array([v > 0 and s.pitch[0, v] != s.unison()[0] for v in range(s.nv)])
         self.focus = []
         for i, c in enumerate(spec["chords"]):
             f = c.get("focus")

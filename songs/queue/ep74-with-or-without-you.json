@@ -3,6 +3,7 @@
  "artist": "U2",
  "key": "D major",
  "bpm": 110,
+ "unison": true,
  "episode": 74,
  "accent": "#FF7AA8",
  "handle": "@chordsthatmove",

@@ -3,6 +3,7 @@
  "artist": "Fleetwood Mac",
  "key": "A minor",
  "bpm": 120,
+ "unison": true,
  "episode": 94,
  "accent": "#FF7AA8",
  "handle": "@chordsthatmove",

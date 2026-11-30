@@ -82,7 +82,22 @@ class Song:
         for i in range(1, len(self.starts)):
             x = np.clip((ts - self.starts[i] + GLIDE / 2) / GLIDE, 0, 1)
             p += (self.pitch[i, v] - self.pitch[i - 1, v]) * x * x * (3 - 2 * x)
+        u = self.unison()
+        if u and v >= 1:
+            note, hold, glide = u
+            x = np.clip((ts - self.starts[0] - hold) / glide, 0, 1)
+            p += (note - self.pitch[0, v]) * (1 - x * x * (3 - 2 * x))
         return p
+
+    def unison(self):
+        """spec["unison"]: the upper voices start on one note (the middle voice of the first chord)
+        and fan out into the chord over the first chord, once at the very start (not on repeats).
+        Returns (midi, hold seconds, glide seconds) or None. Same rule as the jam app
+        (src/lib/jam/unison.ts): hold min(0.5, 0.15 × beats) beats, glide min(2, 0.6 × beats) beats."""
+        if not self.spec.get("unison") or self.nv < 3: return None
+        b0 = self.spec["chords"][0]["beats"]
+        mid = 1 + (self.nv - 1) // 2
+        return (float(self.pitch[0, mid]), min(0.5, 0.15 * b0) * self.beat, min(2.0, 0.6 * b0) * self.beat)
 
     def arp_events(self):
         """16th-note arpeggio: (time, voice, midi, accent). Bass an octave up, then up and down the chord."""

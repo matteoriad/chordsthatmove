@@ -3,6 +3,7 @@
  "artist": "Erik Satie",
  "key": "D major",
  "bpm": 72,
+ "unison": true,
  "episode": 82,
  "accent": "#FF7AA8",
  "handle": "@chordsthatmove",

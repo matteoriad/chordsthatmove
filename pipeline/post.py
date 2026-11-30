@@ -73,6 +73,7 @@ def jam_link(spec, loop=None, source=None):
     title = "Guess the song" if spec.get("guess") else spec["title"]   # never spoil the answer
     q = {"t": title, "k": spec["key"].replace(" ", "-"), "bpm": spec["bpm"],
          "c": "_".join(f"{c['name']}:{c['bars']:g}" for c in loop)}
+    if spec.get("unison"): q["u"] = 1   # the jam tool starts from one note too
     if source: q.update(utm_source=source, utm_medium="description", utm_campaign=f"ep{int(spec.get('episode') or 0):02d}")
     return "https://chordsthatmove.com/jam?" + urlencode(q, safe=":_")
 
