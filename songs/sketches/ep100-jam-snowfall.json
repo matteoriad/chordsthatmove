@@ -1,0 +1,113 @@
+{
+ "title": "Snowfall",
+ "artist": "Jam over this",
+ "key": "E minor",
+ "bpm": 76,
+ "episode": 100,
+ "jam": true,
+ "stretch": 1,
+ "accent": "#FF7AA8",
+ "handle": "@chordsthatmove",
+ "hook": "Four chords, *E minor*, snowing. Jam along.",
+ "hook_focus": 1,
+ "cover_text": "Four chords. *Snowing.*",
+ "scale": "E minor pentatonic",
+ "scale_notes": [
+  "E",
+  "G",
+  "A",
+  "B",
+  "D"
+ ],
+ "loop": [
+  {
+   "name": "Em7",
+   "bars": 1
+  },
+  {
+   "name": "Cmaj7",
+   "bars": 1
+  },
+  {
+   "name": "G",
+   "bars": 1
+  },
+  {
+   "name": "D",
+   "bars": 1
+  }
+ ],
+ "question": "Post your jam and tag @chordsthatmove 🎹",
+ "hashtag": "jamtrack",
+ "chords": [
+  {
+   "name": "Em7",
+   "roman": "i7",
+   "tag": "jam",
+   "bars": 1,
+   "text": "Scale: *E minor pentatonic*. Any of *E G A B D* works."
+  },
+  {
+   "name": "Cmaj7",
+   "roman": "VImaj7",
+   "tag": "jam",
+   "bars": 1,
+   "text": "Over *Cmaj7*, land on *C E G B*."
+  },
+  {
+   "name": "G",
+   "roman": "III",
+   "tag": "jam",
+   "bars": 1,
+   "text": "Over *G*, land on *G B D*."
+  },
+  {
+   "name": "D",
+   "roman": "VII",
+   "tag": "jam",
+   "bars": 1,
+   "text": "Over *D*, land on *D F♯ A*."
+  },
+  {
+   "name": "Em7",
+   "roman": "i7",
+   "tag": "jam",
+   "bars": 1,
+   "text": "Over *Em7*, land on *E G B D*."
+  },
+  {
+   "name": "Cmaj7",
+   "roman": "VImaj7",
+   "tag": "jam",
+   "bars": 1,
+   "text": "Over *Cmaj7*, land on *C E G B*."
+  },
+  {
+   "name": "G",
+   "roman": "III",
+   "tag": "jam",
+   "bars": 1,
+   "text": "Over *G*, land on *G B D*."
+  },
+  {
+   "name": "D",
+   "roman": "VII",
+   "tag": "jam",
+   "bars": 1,
+   "text": "Your turn. *Build your own* jam → link in bio."
+  },
+  {
+   "name": "Em7",
+   "roman": "i7",
+   "tag": "home",
+   "bars": 1,
+   "ending": true,
+   "text": "Back home. Again? *Hit replay.*"
+  }
+ ],
+ "explain": [
+  0,
+  7,
+  8
+ ]
+}
