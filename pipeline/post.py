@@ -91,6 +91,13 @@ def caption(spec):
     chords = [c["name"] for c in spec["chords"]]
     romans = [c.get("roman", "") for c in spec["chords"]]
     tag = spec.get("hashtag") or re.sub(r"[^a-z0-9]", "", spec["title"].lower())
+    if spec.get("demo"):   # tool demo (demoreel.py): the loop from the video, ready to open
+        return (f"{plain(spec['hook'])} 🎹\n\n"
+                f"Built in the free chords that move jam tool: {' → '.join(chords)} · {spec['key']} · {spec['bpm']} bpm\n"
+                f"Open this exact loop: {jam_link(spec)}\n"
+                f"(link in bio → Jam)\n\n"
+                f"{plain(spec.get('question') or 'What would you play over this? 👇')}\n\n"
+                f"#chordprogression #musicproducer #jamtrack #musictheory #synth #beatmaking #pianochords")
     if spec.get("jam"):   # jam-along: the progression, the scale, and the tool with it loaded
         loop = spec.get("loop") or [{"name": c["name"], "bars": c.get("bars", 1)} for c in spec["chords"]]
         return (f"{plain(spec['hook'])} 🎹\n\n"
@@ -201,7 +208,7 @@ def refresh_token(token):
         log("stored refreshed token in repo secret")
 
 
-LOW_QUEUE = 28   # a week at four automated posts a day
+LOW_QUEUE = 21   # a week at three automated posts a day
 
 
 def warn_if_low(left):
@@ -237,12 +244,18 @@ def main():
 
     out = os.path.join(ROOT, "out"); os.makedirs(out, exist_ok=True)
     video = os.path.join(out, f"{slug}.mp4")
-    brandreel.render(spec, video)
-    reel_r = brandreel.Reel(spec)
-    grid, reel_cover = reel_r.cover()
-    grid.save(os.path.join(out, f"{slug}_grid.png"))
     cover_rel = f"covers/{slug}.png"
-    reel_cover.save(os.path.join(ROOT, cover_rel))
+    if spec.get("demo"):   # tool demo: a recording of the jam tool (demoreel.py)
+        import demoreel
+        demoreel.render(spec, video)
+        demoreel.cover(video, os.path.join(ROOT, cover_rel))
+        reel_r = None
+    else:
+        brandreel.render(spec, video)
+        reel_r = brandreel.Reel(spec)
+        grid, reel_cover = reel_r.cover()
+        grid.save(os.path.join(out, f"{slug}_grid.png"))
+        reel_cover.save(os.path.join(ROOT, cover_rel))
     text = caption(spec)
     open(os.path.join(out, f"{slug}_caption.txt"), "w").write(text)
     log("---- caption ----\n" + text + "\n-----------------")
@@ -265,8 +278,9 @@ def main():
     mid, link = publish_reel(video, cover_url, text, user, token, hosted_video_url)
     log("published", mid, link)
     state.append({"episode": ep, "slug": slug, "title": spec["title"], "media_id": mid, "permalink": link,
-                  "theme": brandreel.theme_for(spec),   # for the weekly report (pipeline/insights.py)
-                  **{k: v for k, v in brandreel.sr.sound_for(reel_r.spec).items() if k in ("held", "texture")},
+                  **({"theme": brandreel.theme_for(spec),   # for the weekly report (pipeline/insights.py)
+                      **{k: v for k, v in brandreel.sr.sound_for(reel_r.spec).items() if k in ("held", "texture")}}
+                     if reel_r else {"demo": True}),
                   "posted_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")})
     story = publish_story(video, user, token)
     if story: state[-1]["story_id"] = story

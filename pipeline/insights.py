@@ -3,7 +3,7 @@
 
 Every reel of the last 14 days that is at least 48 h old is grouped by
   format  song breakdown · guess the song · jam over this · your own video (not in posted.json)
-  slot    08:30 · 12:30 · 17:30 · 21:30 · other (Berlin)
+  slot    08:30 · 17:30 · 21:30 · other (Berlin; 12:30 until 2026-12-03)
   look    Night · other theme (as recorded in posted.json when it was posted)
 and the report goes out as a GitHub issue (GitHub emails it) and into reports/YYYY-MM-DD.md.
 Followers are tracked in reports/followers.json, so the report shows the change since last week.
@@ -23,7 +23,8 @@ API = "https://graph.facebook.com/" + os.environ.get("IG_API_VERSION", "v22.0")
 BER = ZoneInfo("Europe/Berlin")
 METRICS = ["views", "reach", "likes", "comments", "shares", "saved", "ig_reels_avg_watch_time", "reels_skip_rate"]
 WINDOW, MIN_AGE = datetime.timedelta(days=14), datetime.timedelta(hours=48)
-FORMAT_NAMES = {"song": "Song breakdown", "guess": "Guess the song", "jam": "Jam over this", "own": "Your own video"}
+FORMAT_NAMES = {"song": "Song breakdown", "guess": "Guess the song", "jam": "Jam over this", "demo": "Tool demo",
+                "own": "Your own video"}
 
 
 def get(path, **params):
@@ -63,7 +64,7 @@ def classify(media, posted, specs):
     p = posted.get(media["id"])
     if not p: return "own", None
     spec = specs.get(p["slug"], {})
-    fmt = "jam" if spec.get("jam") else "guess" if spec.get("guess") else "song"
+    fmt = "demo" if spec.get("demo") else "jam" if spec.get("jam") else "guess" if spec.get("guess") else "song"
     return fmt, {**spec, "_theme": p.get("theme", "night"), "_sound": p.get("held", "old pad"),
                  "_texture": p.get("texture", "old pluck")}   # posts before 2026-11-20: Night, old sound
 

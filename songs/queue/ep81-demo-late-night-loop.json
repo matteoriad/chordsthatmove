@@ -1,0 +1,48 @@
+{
+ "episode": 81,
+ "artist": "chords that move",
+ "accent": "#FF7AA8",
+ "handle": "@chordsthatmove",
+ "unison": true,
+ "title": "Late night loop",
+ "key": "A minor",
+ "bpm": 84,
+ "hook": "4 clicks. *Your own late-night loop.*",
+ "question": "Which chord would you add as number 5? 👇",
+ "chords": [
+  {
+   "name": "Am",
+   "roman": "i",
+   "bars": 1
+  },
+  {
+   "name": "F",
+   "roman": "VI",
+   "bars": 1
+  },
+  {
+   "name": "C",
+   "roman": "III",
+   "bars": 1
+  },
+  {
+   "name": "G",
+   "roman": "VII",
+   "bars": 1
+  }
+ ],
+ "demo": {
+  "key": "A-minor",
+  "sound": "lush-pad",
+  "theme": "night",
+  "drums": "groove",
+  "texture": {
+   "pattern": "arpeggio",
+   "sound": "sample:tex-harp"
+  },
+  "order": [
+   "drums",
+   "texture"
+  ]
+ }
+}

@@ -25,7 +25,7 @@ import samples  # noqa: E402  (your recorded sound packs)
 
 W, H, FPS, SR = 1080, 1920, 30, 44100
 LEAD_IN, TAIL = 0.4, 2.8
-INTRO_BEATS, INTRO_HOLD = 2, 0.5   # "unison" lead-in: 2 beats, the first half beat on one note
+INTRO_BEATS, INTRO_HOLD = 4, 1.0   # "unison" lead-in: 4 beats, the first beat on one low note (2x slower since 2026-12-03)
 GLIDE = 0.24                      # seconds, centred on each chord change
 PX_PER_SEC = 150
 PLAYHEAD_X = 330
@@ -53,6 +53,15 @@ def pretty(name):
 
 def pretty_chord(name):
     return re.sub(r"(^[A-G]|/[A-G])([#b])", lambda m: m.group(1) + ("♭" if m.group(2) == "b" else "♯"), name)
+
+
+def unison_note(first):
+    """The one-note intro's starting note: the bass note's pitch class, in the highest octave
+    strictly below the first chord's lowest upper voice. `first` = MIDI numbers, bass first."""
+    first = [int(round(x)) for x in first]
+    low, n = min(first[1:]), first[0]
+    while n + 12 < low: n += 12
+    return n
 
 
 class Song:
@@ -97,13 +106,14 @@ class Song:
 
     def unison(self):
         """spec["unison"]: a lead-in of INTRO_BEATS before the first chord. The upper voices start
-        on one note (the middle voice of the first chord), hold for half a beat and fan out into the
-        chord, arriving on its downbeat; the bass and the arpeggio come in with the chord. Once at
-        the very start, never on repeats. Returns (midi, hold seconds, glide seconds) or None.
+        together on one LOW note (the first chord's bass note, raised by octaves to just below its
+        lowest upper voice), hold for INTRO_HOLD beats and glide up into the chord, arriving on its
+        downbeat; the bass and the arpeggio come in with the chord. Once at the very start, never on
+        repeats. Returns (midi, hold seconds, glide seconds) or None.
+        Matteo 2026-12-03: start lower and twice as slow (was: the middle voice, 2 beats).
         Same rule as the jam app (src/lib/jam/unison.ts)."""
         if not self.intro: return None
-        mid = 1 + (self.nv - 1) // 2
-        return (float(self.pitch[0, mid]), INTRO_HOLD * self.beat, (INTRO_BEATS - INTRO_HOLD) * self.beat)
+        return (float(unison_note(self.pitch[0])), INTRO_HOLD * self.beat, (INTRO_BEATS - INTRO_HOLD) * self.beat)
 
     def arp_events(self):
         """16th-note arpeggio: (time, voice, midi, accent). Bass an octave up, then up and down the chord."""

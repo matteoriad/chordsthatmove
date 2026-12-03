@@ -50,7 +50,8 @@ def youtube_meta(spec, caption):
     hook = re.sub(r"\s+", " ", spec["hook"].replace("*", "")).strip()
     # Searchable titles (2026-11-24): explainers lead with "<Song> chords" (people search for that);
     # guess episodes never name the song; jams say what they are.
-    if spec.get("jam"): title = f"{hook} | jam track"
+    if spec.get("demo"): title = f"{hook} | free jam tool"
+    elif spec.get("jam"): title = f"{hook} | jam track"
     elif spec.get("guess"): title = f"Guess the song: {hook}"
     else: title = f"{spec['title']} chords – {spec['artist']}: {hook}"
     tail = " #Shorts"

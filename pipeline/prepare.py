@@ -86,9 +86,18 @@ def main():
             new_manifest.append(old); continue
         log(f"ep{ep} {slug}: rendering")
         video = os.path.join(out, files[0])
-        brandreel.render(spec, video)
-        _, cover = brandreel.Reel(spec).cover()
-        cover.save(os.path.join(out, files[1]))
+        if spec.get("demo"):   # tool demo: records the live jam tool in headless Chrome (demoreel.py)
+            try:
+                import demoreel
+                demoreel.render(spec, video)
+                demoreel.cover(video, os.path.join(out, files[1]))
+            except BaseException as e:   # don't let one demo stop the other reels from rendering
+                log(f"ep{ep} {slug}: demo recording FAILED: {e!r}")
+                continue
+        else:
+            brandreel.render(spec, video)
+            _, cover = brandreel.Reel(spec).cover()
+            cover.save(os.path.join(out, files[1]))
         text = post.caption(spec)
         open(os.path.join(out, files[2]), "w").write(text)
         open(os.path.join(out, files[3]), "w").write(platforms.youtube_meta(spec, text)["snippet"]["title"])

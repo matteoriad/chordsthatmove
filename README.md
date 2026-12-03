@@ -1,6 +1,6 @@
 # chords that move: daily reel pipeline
 
-Four times a day (08:30, 12:30, 17:30 and 21:30 Berlin time), GitHub Actions picks the next song in `songs/queue/`,
+Three times a day (08:30, 17:30 and 21:30 Berlin time; four, with 12:30, until 2026-12-03), GitHub Actions picks the next song in `songs/queue/`,
 renders the reel (voice lines + synth audio) and its cover, and publishes it to
 Instagram as a Reel, then to YouTube Shorts and TikTok. Nothing runs on your laptop.
 
@@ -50,7 +50,7 @@ In the Instagram app: Settings → Account type and tools → **Switch to profes
 ### 4. Test, then go live
 - Actions → **Daily reel** → Run workflow with **dry run** ticked → download the `reel` artifact and check it.
 - Run it again with dry run unticked to post episode 1 right away.
-- From then on it posts by itself four times a day (08:30, 12:30, 17:30 and 21:30 Berlin). If a run fails, GitHub emails you.
+- From then on it posts by itself three times a day (08:30, 17:30 and 21:30 Berlin). If a run fails, GitHub emails you.
 
 ## YouTube Shorts and TikTok
 
@@ -104,7 +104,7 @@ python3 -c "import json,voicing,sys; p=sys.argv[1]; json.dump(voicing.build(json
 
 Preview without posting: `python3 brandreel.py render songs/queue/ep15-your-song.json test.mp4`
 and `python3 brandreel.py cover songs/queue/ep15-your-song.json test`.
-When fewer than 28 episodes are left (about a week at four a day), the run opens a "Queue is running low" issue, which GitHub emails you. When the queue runs out, the job fails and GitHub emails you.
+When fewer than 21 episodes are left (about a week at three a day), the run opens a "Queue is running low" issue, which GitHub emails you. When the queue runs out, the job fails and GitHub emails you.
 
 Optional sketch fields: `"question"` is a comment prompt added to the Instagram caption (default: asks which song to break down next); `"hashtag"` overrides the song hashtag (default: the title, lowercased).
 
@@ -174,12 +174,38 @@ including Church organ. Textures rotate Marimba, Harp, Soft keys and Synth pluck
 under the chords (none on Granular haze). "Breath" is layered quietly on top of Lush, Analog, Dream
 pad and Granular haze for slow or minor songs. Override per sketch with `"sound": "dream-vapor"` or
 `"texture": "tex-harp"` / `"none"`. The glide follows the chord length and mood (`"glide"` overrides).
-`"unison": true` adds a 2-beat lead-in before the first chord: the upper voices start on one note
-(the middle voice of the first chord) and fan out, arriving on the first downbeat; the bass and the
-arpeggio come in with the chord. Once at the start, never on repeats. The jam link then carries
-`u=1` so the tool does the same.
+`"unison": true` adds a 4-beat lead-in before the first chord: the upper voices start together on one
+low note (the first chord's bass note, raised to just below its lowest upper voice), hold for a beat
+and glide slowly up into the chord, arriving on the first downbeat; the bass and the arpeggio come in
+with the chord. Once at the start, never on repeats. The jam link then carries `u=1` so the tool does
+the same. Since 2026-12-03 every new episode starts this way (Matteo: the one-note starts perform
+well; lower and twice as slow as the first version, 2 beats from the middle voice).
 `posted.json` records each reel's sound and texture, and the Monday report compares them.
 Audition everything: `python3 sounds/catalog.py OUTDIR`.
+
+## Tool demos (every 2 days, since 2026-12-03)
+About every sixth episode (≈ one every two days at three posts a day, in the 17:30 slot) is a demo of
+the jam tool instead of a song reel: `songs/queue/epNN-demo-<name>.json` with a `"demo"` block
+(format in the docstring of `demoreel.py`). `demoreel.py` records the live studio
+(chordsthatmove.com/jam) in headless Chrome on the GitHub runner, sound included: it starts zoomed in
+while it clicks the chords one by one in "Next chord", zooms in on Play, zooms out to the whole studio
+(with the one-note intro rising), then adds drums and/or a texture with a zoom on each toggle, and ends
+on a "Your next jam starts here" card. `pipeline/prepare.py` renders demos with it (a failed recording is
+logged and skipped, the other reels still render); captions and YouTube titles have a demo variant, the
+weekly report a "Tool demo" format, and the app skips `-demo-` slugs on its episode pages. Vary the
+progression, key, sound, look (`theme`), drums and texture between demos. Try one locally:
+`python3 demoreel.py render songs/queue/epNN-demo-x.json /tmp/demo.mp4` (`--site http://localhost:3000`
+for a dev server of the app).
+
+## Daily audience story (since 2026-12-03)
+One Instagram story a day asks the audience one question, to learn who follows the page (guitar or keys,
+beginner or advanced, what they want to learn, which reels they like). `stories/questions.json` holds the
+questions in order; `storycard.py next` gives the next one not yet in `stories/log.json`, and
+`storycard.py render <id> out.png` draws the card (numbered answers, "Reply with your number"), or with
+`--poll` an empty space for a real poll sticker when Matteo posts it from his phone. A scheduled task
+(about 12:20 Berlin) renders it, asks Matteo, and posts it through Chrome after his "go" (or sends him the
+image for his phone), then appends `{date, id, question, via}` to `stories/log.json`. Results (counts
+from the poll or replies) go into that entry's `"results"` when Matteo reports them.
 
 ## Themes
 Reels rotate through the jam tool's looks: **Night** (the brand look) on every even episode, and on
@@ -210,7 +236,7 @@ Python's `requests` is the only dependency, so the run takes under a minute.
 
 ## Your own videos (schedule.json)
 When you post a video by hand, list its slot in `schedule.json` under `"own"`
-(`"2026-11-23 21:30"`, Berlin time, one of the four gate slots). The automated reel skips that
+(`"2026-11-23 21:30"`, Berlin time, one of the three gate slots). The automated reel skips that
 slot, so the queue lasts longer.
 
 ## Pausing

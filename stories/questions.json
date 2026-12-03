@@ -1,0 +1,19 @@
+{
+ "_note": "Daily audience story (since 2026-12-03): one question a day, in this order, to learn who follows the page (instrument, level, goals, taste). The scheduled story task takes the first id not yet in stories/log.json (then starts over). Answers are numbered: people reply with the number (story reply = DM). When posting from the phone, add a real poll/quiz sticker with the same answers instead. Keep answers ≤ 4 and short (≤ 26 characters).",
+ "questions": [
+  {"id": "instrument", "q": "What do you play?", "a": ["Guitar", "Piano / keys", "Both", "Nothing, I just listen"]},
+  {"id": "years", "q": "How long have you been playing?", "a": ["Less than a year", "1–3 years", "3–10 years", "10+ years"]},
+  {"id": "goal", "q": "What do you want to get better at?", "a": ["Knowing why chords work", "Writing my own songs", "Improvising", "Playing by ear"]},
+  {"id": "reel-format", "q": "Which reels do you like most?", "a": ["Song breakdowns", "Guess the song", "Jam tracks", "Tool demos"]},
+  {"id": "chord-symbols", "q": "Can you read a chord like Am7 or Fmaj7?", "a": ["Yes, easily", "Slowly", "Not yet"]},
+  {"id": "daw", "q": "Do you make music on a computer?", "a": ["Yes, in a DAW", "Sometimes", "No, just my instrument"]},
+  {"id": "borrowed", "q": "Do you know what a borrowed chord is?", "a": ["Yes, I use them", "Heard of it", "No idea"]},
+  {"id": "genre", "q": "What do you love to play most?", "a": ["Rock / indie", "Pop", "Jazz / neo-soul", "Film, anime, piano"]},
+  {"id": "jam-tool", "q": "Have you tried the free jam tool?", "a": ["Yes", "Not yet", "Wait, what jam tool?"]},
+  {"id": "learn-songs", "q": "How do you learn new songs?", "a": ["Chord / tab sites", "YouTube tutorials", "By ear", "Sheet music"]},
+  {"id": "gear", "q": "What's your main instrument?", "a": ["Acoustic guitar", "Electric guitar", "Piano / keyboard", "Synth / MIDI"]},
+  {"id": "where", "q": "Where do you play?", "a": ["Alone at home", "In a band", "Church / choir", "Lessons / school"]},
+  {"id": "lesson-length", "q": "Would you watch a 60-second mini lesson?", "a": ["Yes, every day", "Sometimes", "No, keep reels short"]},
+  {"id": "next-song", "q": "Which song should I break down next?", "a": [], "open": "Reply with a song 👇"}
+ ]
+}

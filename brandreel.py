@@ -396,6 +396,7 @@ class Reel:
         self.hits = [np.array([e[0] for e in s.arp if e[1] == v]) for v in range(s.nv)]
         self.vels = [np.array([e[3] for e in s.arp if e[1] == v]) for v in range(s.nv)]
         up = s.pitch[:, 1:].flatten(); bs = s.pitch[:, 0]
+        if s.unison(): up = np.append(up, s.unison()[0])   # the low starting note stays in the upper lane
         self.urange, self.brange = (up.min() - 1, up.max() + 1), (bs.min() - 1, bs.max() + 1)
 
     def explains(self, ci):

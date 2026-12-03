@@ -1,0 +1,80 @@
+{
+ "title": "River Flows in You",
+ "artist": "Yiruma",
+ "key": "A major",
+ "bpm": 65,
+ "episode": 105,
+ "accent": "#FF7AA8",
+ "handle": "@chordsthatmove",
+ "hook": "This piano piece is *secretly* a pop song",
+ "hook_focus": 2,
+ "cover_text": "A piano piece that's *secretly pop*",
+ "question": "Piano people: was this your first real piece? 👇",
+ "hashtag": "riverflowsinyou",
+ "chords": [
+  {
+   "name": "F#m",
+   "roman": "vi",
+   "tag": "start",
+   "bars": 1,
+   "text": "*F♯ minor*: it starts on the sad chord.",
+   "notes": [
+    "F#2",
+    "C#4",
+    "F#4",
+    "A4",
+    "C#5",
+    "F#5"
+   ]
+  },
+  {
+   "name": "Dadd9",
+   "roman": "IVadd9",
+   "tag": "open",
+   "bars": 1,
+   "text": "*D*, with E ringing on top.",
+   "notes": [
+    "D3",
+    "D4",
+    "E4",
+    "A4",
+    "D5",
+    "F#5"
+   ],
+   "focus": 1
+  },
+  {
+   "name": "A",
+   "roman": "I",
+   "tag": "home",
+   "bars": 1,
+   "text": "*A–E–F♯m–D*: the pop loop, rotated.",
+   "notes": [
+    "A2",
+    "A3",
+    "E4",
+    "A4",
+    "C#5",
+    "E5"
+   ],
+   "focus": 4
+  },
+  {
+   "name": "E",
+   "roman": "V",
+   "tag": "pull",
+   "bars": 1,
+   "text": "*E* leans back to F♯m. Round again.",
+   "notes": [
+    "E2",
+    "B3",
+    "E4",
+    "G#4",
+    "B4",
+    "E5"
+   ],
+   "focus": 3
+  }
+ ],
+ "unison": true
+}
