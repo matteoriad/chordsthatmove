@@ -108,7 +108,12 @@ JS_RECT = """(sel) => { const e = (window.__find || (() => null))(sel); if (!e) 
 JS_FIND = """() => { window.__find = (sel) => {
   const vis = [...document.querySelectorAll('button')].filter(b => b.offsetParent !== null);
   const lab = b => (b.getAttribute('aria-label') || b.textContent || '').trim();
-  if (sel.startsWith('add:')) return vis.find(b => lab(b).startsWith('Add ' + sel.slice(4) + ','));
+  if (sel.startsWith('add:')) {
+    const name = sel.slice(4);
+    const pal = document.querySelector('section[aria-labelledby="palette-heading"]') || document;
+    return vis.find(b => lab(b).startsWith('Add ' + name + ','))
+      || [...pal.querySelectorAll('button')].find(b => b.offsetParent !== null && (b.querySelector('span')?.textContent || '').trim() === name);
+  }
   if (sel.startsWith('sel:')) { const s = [...document.querySelectorAll('select')].find(s => (s.parentElement.textContent || '').includes(sel.slice(4))); return s && s.parentElement; }
   return vis.find(b => lab(b) === sel);
 }; }"""
@@ -148,6 +153,8 @@ async def _record(spec, site, webm):
         await pg.goto(url, wait_until="networkidle", timeout=120000)
 
         await pg.add_style_tag(content="nextjs-portal{display:none!important} *{cursor:none!important}")
+        try: await pg.wait_for_selector("#palette-heading", timeout=20000)
+        except Exception: log("no 'Next chord' palette after 20 s")
         await pg.wait_for_timeout(1500)
         await pg.evaluate(JS_FIND)
         # texture: set its sound and pattern now (quietly, before the recording), and make sure it's off
@@ -176,7 +183,10 @@ async def _record(spec, site, webm):
 
         async def click(sel, name, label, t, end=None, fn=None):
             r = await pg.evaluate(JS_RECT, sel)
-            if not r: raise SystemExit(f"demo: can't find {sel!r} on the page")
+            if not r:
+                labels = await pg.evaluate("() => [...document.querySelectorAll('button')].filter(b => b.offsetParent).map(b => (b.getAttribute('aria-label') || b.textContent).trim().slice(0, 30))")
+                log("buttons on the page:", " | ".join(labels))
+                raise SystemExit(f"demo: can't find {sel!r} on the page")
             await at(t)
             cx, cy = r["x"] + r["w"] / 2, r["y"] + r["h"] / 2
             tt = await now()
