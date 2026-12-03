@@ -70,14 +70,17 @@ JS_CAPTURE = """() => new Promise((resolve) => {
   b.onclick = async () => {
     try {
       const s = await navigator.mediaDevices.getDisplayMedia({
-        video: {width: {ideal: %d}, height: {ideal: %d}, frameRate: {ideal: 30}},
+        video: {width: {ideal: __W__}, height: {ideal: __H__}, frameRate: {ideal: __FPS__}},
         audio: {echoCancellation: false, noiseSuppression: false, autoGainControl: false, suppressLocalAudioPlayback: false},
         preferCurrentTab: true, selfBrowserSurface: 'include'});
       b.remove();
       const chunks = []; window.__chunks = chunks;
       // VP8: far cheaper to encode than VP9, so the page's audio thread isn't starved (VP9 made the
       // sound crackle once drums and texture were on, on the 4-core GitHub runner)
-      const mr = new MediaRecorder(s, {mimeType: 'video/webm;codecs=vp8,opus', videoBitsPerSecond: 8e6, audioBitsPerSecond: 256000});
+      const audioOnly = __AUDIO_ONLY__;
+      const mr = audioOnly
+        ? new MediaRecorder(new MediaStream(s.getAudioTracks()), {mimeType: 'audio/webm;codecs=opus', audioBitsPerSecond: 256000})
+        : new MediaRecorder(s, {mimeType: 'video/webm;codecs=vp8,opus', videoBitsPerSecond: 8e6, audioBitsPerSecond: 256000});
       mr.ondataavailable = e => e.data.size && chunks.push(e.data);
       window.__done = new Promise(r => mr.onstop = r);
       window.__mr = mr; window.__stream = s;
@@ -87,7 +90,13 @@ JS_CAPTURE = """() => new Promise((resolve) => {
     } catch (e) { resolve({error: e.name + ': ' + e.message}); }
   };
   document.body.appendChild(b);
-})""" % (VW * DSF, VH * DSF)
+})"""
+
+
+def capture_js(audio_only):
+    w, h, fps = (VW, VH, 5) if audio_only else (VW * DSF, VH * DSF, 30)
+    return (JS_CAPTURE.replace("__W__", str(w)).replace("__H__", str(h)).replace("__FPS__", str(fps))
+            .replace("__AUDIO_ONLY__", "true" if audio_only else "false"))
 
 JS_STOP = """async () => {
   window.__mr.stop(); await window.__done; window.__stream.getTracks().forEach(t => t.stop());
@@ -129,20 +138,24 @@ def jam_url(spec, site):
     return site.rstrip("/") + "/jam?" + urllib.parse.urlencode(q)
 
 
-async def _record(spec, site, webm):
+async def _record(spec, site, webm, audio_only=False):
+    """One pass. The picture pass (sharp, 2x) is heavy enough that the page's audio can crackle on a
+    small machine, so the sound comes from a second, light pass (1x, audio only) with the same
+    script and timing; render() lines the two up on the Play click."""
+    dsf = 1 if audio_only else DSF
     from playwright.async_api import async_playwright
     d = spec["demo"]
     beat = 60 / spec["bpm"]
     events = []
     async with async_playwright() as p:
         args = ["--auto-accept-this-tab-capture", "--autoplay-policy=no-user-gesture-required", "--no-sandbox",
-                "--hide-scrollbars", f"--force-device-scale-factor={DSF}",
+                "--hide-scrollbars", f"--force-device-scale-factor={dsf}",
                 "--audio-buffer-size=4096", "--disable-renderer-backgrounding",
                 "--disable-background-timer-throttling", "--disable-backgrounding-occluded-windows"]
         # Playwright mutes Chrome by default, and a muted tab records silence
         b = await p.chromium.launch(executable_path=chrome_path(), headless=True, args=args,
                                     ignore_default_args=["--mute-audio"])
-        ctx = await b.new_context(viewport={"width": VW, "height": VH}, device_scale_factor=DSF)
+        ctx = await b.new_context(viewport={"width": VW, "height": VH}, device_scale_factor=dsf)
         # skip the email sheet (this is our own recording, nobody's address), keep the feedback
         # prompt shut, and pick the look
         await ctx.add_init_script("""try {
@@ -178,7 +191,7 @@ async def _record(spec, site, webm):
             sel = "add:" + pretty(c["name"])
             r = await pg.evaluate(JS_RECT, sel)
             if r: rects[sel] = r
-        cap = asyncio.ensure_future(pg.evaluate(JS_CAPTURE))
+        cap = asyncio.ensure_future(pg.evaluate(capture_js(audio_only)))
         await pg.wait_for_selector("#__cap", state="attached")
         await pg.click("#__cap", force=True)
         info = await cap
@@ -239,8 +252,20 @@ async def _record(spec, site, webm):
             "end_card": t_end, "length": t_end + 2.6, "info": info}
 
 
-def record(spec, webm, site=SITE):
-    return asyncio.run(_record(spec, site, webm))
+def record(spec, webm, site=SITE, audio_only=False):
+    return asyncio.run(_record(spec, site, webm, audio_only))
+
+
+def dropouts(path):
+    """Number of audio dropouts (5 ms holes in otherwise loud sound): crackle from a starved page."""
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vn", "-ac", "1", "-ar", "48000", "-f", "f32le", "-"],
+                         capture_output=True).stdout
+    x = np.frombuffer(raw, np.float32)
+    w = 240; n = len(x) // w
+    if n < 5: return 999
+    r = np.sqrt((x[:n * w].reshape(n, w) ** 2).mean(1) + 1e-12)
+    nb = np.minimum(r[:-4], r[4:])
+    return int(((r[2:-2] < 0.05 * nb) & (nb > 0.02)).sum())
 
 
 # ----------------------------------------------------------------- compose --
@@ -364,7 +389,7 @@ def wrap(d, s, f, width):
     return lines + [cur]
 
 
-def compose(webm, k, spec, out):
+def compose(webm, k, spec, out, audio=None, audio_shift=0.0):
     d = spec["demo"]
     probe = json.loads(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
                                        "stream=width,height", "-of", "json", webm], capture_output=True, text=True).stdout)
@@ -376,7 +401,8 @@ def compose(webm, k, spec, out):
                            stdout=subprocess.PIPE)
     fade = max(0, total - 1.4)
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
-                            "-i", "-", "-i", webm, "-map", "0:v", "-map", "1:a?", "-af", f"loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=out:st={fade:.2f}:d=1.3",
+                            "-i", "-", *(["-ss", f"{audio_shift:.3f}"] if audio_shift > 0 else ["-itsoffset", f"{-audio_shift:.3f}"]),
+                            "-i", audio or webm, "-map", "0:v", "-map", "1:a?", "-af", f"loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=out:st={fade:.2f}:d=1.3",
                             "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p",
                             "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.2f}", "-movflags", "+faststart", out],
                            stdin=subprocess.PIPE)
@@ -531,8 +557,24 @@ def render(spec, out, site=SITE):
         webm = os.path.join(tmp, "rec.webm")
         k = record(spec, webm, site)
         json.dump(k, open(out + ".log.json", "w"), indent=1)
-        log("composing", f"{k['length']:.1f}s")
-        compose(webm, k, spec, out)
+        # the sound: a light audio-only pass (up to 3 tries, the cleanest wins; the picture pass's
+        # own sound is the fallback)
+        best, best_n, shift = None, dropouts(webm), 0.0
+        log("picture pass audio dropouts:", best_n)
+        for i in range(3):
+            if best_n == 0: break
+            a = os.path.join(tmp, f"audio{i}.webm")
+            try:
+                ka = record(spec, a, site, audio_only=True)
+            except BaseException as e:
+                log("audio pass failed:", repr(e)); continue
+            n = dropouts(a)
+            log(f"audio pass {i + 1}: dropouts {n}")
+            if n < best_n:
+                played = lambda kk: next(e["t"] for e in kk["events"] if e["name"] == "play")   # actual click times
+                best, best_n, shift = a, n, played(ka) - played(k)
+        log("composing", f"{k['length']:.1f}s", f"(sound from {'audio pass' if best else 'picture pass'}, shift {shift:+.3f}s)")
+        compose(webm, k, spec, out, best, shift)
     return out
 
 
