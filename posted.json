@@ -1598,7 +1598,19 @@
   "via": "chrome",
   "ig_shortcode": "DgemT2VhU1l",
   "permalink": "https://www.instagram.com/reel/DgemT2VhU1l/",
-  "posted_at": "2026-12-03T07:31:54+00:00"
+  "posted_at": "2026-12-03T07:31:54+00:00",
+  "youtube": {
+   "id": "dJyjfpvT7UE",
+   "url": "https://youtube.com/shorts/dJyjfpvT7UE",
+   "via": "chrome",
+   "posted_at": "2026-12-03"
+  },
+  "tiktok": {
+   "publish_id": "7715146465135561986",
+   "url": "https://www.tiktok.com/@chordsthatmove/video/7715146465135561986",
+   "via": "chrome",
+   "posted_at": "2026-12-03"
+  }
  },
  {
   "episode": 78,
@@ -1607,6 +1619,18 @@
   "via": "chrome",
   "ig_shortcode": "DgfB2-lhKWu",
   "permalink": "https://www.instagram.com/reel/DgfB2-lhKWu/",
-  "posted_at": "2026-12-03T11:32:21+00:00"
+  "posted_at": "2026-12-03T11:32:21+00:00",
+  "youtube": {
+   "id": "9BLkMneagh8",
+   "url": "https://youtube.com/shorts/9BLkMneagh8",
+   "via": "chrome",
+   "posted_at": "2026-12-03"
+  },
+  "tiktok": {
+   "publish_id": "7715146583691562262",
+   "url": "https://www.tiktok.com/@chordsthatmove/video/7715146583691562262",
+   "via": "chrome",
+   "posted_at": "2026-12-03"
+  }
  }
 ]
