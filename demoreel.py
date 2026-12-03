@@ -75,7 +75,9 @@ JS_CAPTURE = """() => new Promise((resolve) => {
         preferCurrentTab: true, selfBrowserSurface: 'include'});
       b.remove();
       const chunks = []; window.__chunks = chunks;
-      const mr = new MediaRecorder(s, {mimeType: 'video/webm;codecs=vp9,opus', videoBitsPerSecond: 10e6, audioBitsPerSecond: 256000});
+      // VP8: far cheaper to encode than VP9, so the page's audio thread isn't starved (VP9 made the
+      // sound crackle once drums and texture were on, on the 4-core GitHub runner)
+      const mr = new MediaRecorder(s, {mimeType: 'video/webm;codecs=vp8,opus', videoBitsPerSecond: 8e6, audioBitsPerSecond: 256000});
       mr.ondataavailable = e => e.data.size && chunks.push(e.data);
       window.__done = new Promise(r => mr.onstop = r);
       window.__mr = mr; window.__stream = s;
@@ -134,7 +136,9 @@ async def _record(spec, site, webm):
     events = []
     async with async_playwright() as p:
         args = ["--auto-accept-this-tab-capture", "--autoplay-policy=no-user-gesture-required", "--no-sandbox",
-                "--hide-scrollbars", f"--force-device-scale-factor={DSF}"]
+                "--hide-scrollbars", f"--force-device-scale-factor={DSF}",
+                "--audio-buffer-size=4096", "--disable-renderer-backgrounding",
+                "--disable-background-timer-throttling", "--disable-backgrounding-occluded-windows"]
         # Playwright mutes Chrome by default, and a muted tab records silence
         b = await p.chromium.launch(executable_path=chrome_path(), headless=True, args=args,
                                     ignore_default_args=["--mute-audio"])
@@ -168,6 +172,12 @@ async def _record(spec, site, webm):
             if on: await pg.evaluate("(n) => window.__find(n).click()", name)
         await pg.wait_for_timeout(300)
 
+        # read the chord buttons' positions now, so the clicks can come fast (the palette doesn't move)
+        rects = {}
+        for c in spec["chords"][1:]:
+            sel = "add:" + pretty(c["name"])
+            r = await pg.evaluate(JS_RECT, sel)
+            if r: rects[sel] = r
         cap = asyncio.ensure_future(pg.evaluate(JS_CAPTURE))
         await pg.wait_for_selector("#__cap", state="attached")
         await pg.click("#__cap", force=True)
@@ -182,7 +192,7 @@ async def _record(spec, site, webm):
             if dt > 0: await asyncio.sleep(dt)
 
         async def click(sel, name, label, t, end=None, fn=None):
-            r = await pg.evaluate(JS_RECT, sel)
+            r = rects.get(sel) or await pg.evaluate(JS_RECT, sel)
             if not r:
                 labels = await pg.evaluate("() => [...document.querySelectorAll('button')].filter(b => b.offsetParent).map(b => (b.getAttribute('aria-label') || b.textContent).trim().slice(0, 30))")
                 log("buttons on the page:", " | ".join(labels))
@@ -195,15 +205,19 @@ async def _record(spec, site, webm):
             events.append({"t": tt, "name": name, "label": label, "rect": r, "end": (end or tt + 1.4)})
             log(f"{tt:6.2f}s {name}")
 
-        t = 0.7
+        # Matteo, 2026-12-03: open on the close-up of the clicks and keep it fast: click, click, click,
+        # a glance at the chords, Play, zoom out, then the drums drop.
+        t = 0.35
         for c in spec["chords"][1:]:
-            await click("add:" + pretty(c["name"]), "chord", "+ " + pretty(c["name"]), t, t + 0.8)
-            t += 0.85
-        t += 0.75
-        await click("Play", "play", "PLAY", t)
+            await click("add:" + pretty(c["name"]), "chord", "+ " + pretty(c["name"]), t, t + 0.38)
+            t += 0.4
+        t_chords = t - 0.2        # the camera shows the new chord row
+        t += 1.0
+        await click("Play", "play", "PLAY", t, t + 0.9)
+        t_play = t
         intro = 4 * beat   # the one-note intro (songreel.INTRO_BEATS)
-        t_full = t + 0.6
-        t += intro + d.get("watch_seconds", 4.2)
+        t_full = t + 0.5
+        t += intro + d.get("watch_seconds", 1.6)
         for what in d.get("order", ["drums", "texture"]):
             if what == "drums" and d.get("drums"):
                 style = d["drums"]
@@ -212,16 +226,17 @@ async def _record(spec, site, webm):
                 else:   # picking a style turns the drums on
                     await click(f"sel:Drum style", "drums", f"DRUMS  ·  {style.upper()}", t,
                                 fn=lambda: pg.evaluate(JS_SETSEL, ["Drum style", style]))
-                t += d.get("layer_seconds", 4.0)
+                t += d.get("layer_seconds", 3.4)
             if what == "texture" and tex:
                 await click("Texture", "texture", f"TEXTURE  ·  {TEX_NAMES.get(tex.get('sound'), 'ON')}", t)
-                t += d.get("layer_seconds", 4.0)
-        t_end = t + 0.6           # end card starts
-        await at(t_end + 3.2)
+                t += d.get("layer_seconds", 3.4)
+        t_end = t + 0.2           # end card starts
+        await at(t_end + 2.8)
         data = await pg.evaluate(JS_STOP)
         open(webm, "wb").write(base64.b64decode(data))
         await b.close()
-    return {"events": events, "full": t_full, "end_card": t_end, "length": t_end + 3.0, "info": info}
+    return {"events": events, "full": t_full, "chords_view": t_chords, "play": t_play, "beat": beat,
+            "end_card": t_end, "length": t_end + 2.6, "info": info}
 
 
 def record(spec, webm, site=SITE):
@@ -242,19 +257,36 @@ def keyframes(k):
     ev = k["events"]
     ctr = lambda e: (e["rect"]["x"] + e["rect"]["w"] / 2, e["rect"]["y"] + e["rect"]["h"] / 2)
     FULL = (1.06, VW / 2, 560)   # the full picture: title, lines, transport, the top of "Next chord"
-    BUILD = (1.32, 362, 650)   # chord lines + "Next chord": the progression grows while the chords are clicked
-    kf = [(0, *BUILD)]
+    chords = [e for e in ev if e["name"] == "chord"]
+    kf = []
+    for i, e in enumerate(chords):   # close-up on each click, the camera hopping from chord to chord
+        x, y = ctr(e)
+        kf += [(0 if i == 0 else e["t"] - 0.22, 2.5, x, y - 20), (e["t"] + 0.08, 2.5, x, y - 20)]
+    cv = k.get("chords_view", chords[-1]["t"] + 0.2 if chords else 0)
+    kf += [(cv + 0.25, 1.75, 330, 380), (cv + 0.85, 1.75, 330, 380)]   # the progression they just built
     for e in ev:
-        if e["name"] == "chord": kf.append((e["t"], *BUILD))
-        elif e["name"] == "play":
+        if e["name"] == "play":
             x, y = ctr(e)
-            kf += [(e["t"] - 0.75, 2.4, x + 60, y), (e["t"] + 0.45, 2.4, x + 60, y), (k["full"] + 1.4, *FULL)]
-        else:
+            kf += [(e["t"] - 0.3, 2.6, x + 70, y), (e["t"] + 0.3, 2.6, x + 70, y), (k["full"] + 0.8, *FULL)]
+        elif e["name"] in ("drums", "texture"):
             x, y = ctr(e)
-            kf += [(e["t"] - 1.4, *FULL), (e["t"] - 0.55, 2.0, x, y), (e["t"] + 0.5, 2.0, x, y), (e["t"] + 1.6, *FULL)]
+            kf += [(e["t"] - 0.75, *FULL), (e["t"] - 0.2, 2.2, x, y), (e["t"] + 0.25, 2.2, x, y), (e["t"] + 0.9, *FULL)]
     kf.append((k["length"] + 1, *FULL))
     kf.sort(key=lambda r: r[0])
     return kf
+
+
+def beat_pulse(k, t):
+    """After the drums drop, the camera pumps on every beat (harder on 1 and 3), so you feel the groove."""
+    drums = [e["t"] for e in k["events"] if e["name"] == "drums"]
+    if not drums or t < drums[0] or "play" not in k or t > k["end_card"]: return 1.0
+    beat = k["beat"]
+    bar1 = k["play"] + 4 * beat          # beat grid of the playback (after the one-note intro)
+    n = math.floor((t - bar1) / beat)
+    tb = bar1 + n * beat
+    if tb < drums[0] - 0.05: return 1.0
+    amp = 0.045 if n % 2 == 0 else 0.022
+    return 1 + amp * math.exp(-(t - tb) / 0.11)
 
 
 def camera_at(kf, t):
@@ -304,13 +336,16 @@ def text_c(d, y, s, f, fill, x=W / 2):
 
 
 def headline_for(k, d, t):
-    hl = {"build": "Pick a few chords.", "play": "Press play.", "watch": "Watch the voices move.",
-          "drums": "Drop the drums in.", "texture": "Add a texture.", **(d.get("headlines") or {})}
+    hl = {"build": "Click. Click. Click.", "chords": "Your progression.", "play": "Hit play.",
+          "watch": "Watch every voice move.", "drums": "Now drop the drums.", "texture": "Add a texture.",
+          **(d.get("headlines") or {})}
     ev = k["events"]
     phases = [(0, "build")]
+    if "chords_view" in k: phases.append((k["chords_view"] + 0.15, "chords"))
     for e in ev:
-        if e["name"] == "play": phases += [(e["t"] - 0.6, "play"), (k["full"] + 1.0, "watch")]
-        elif e["name"] in ("drums", "texture"): phases.append((e["t"] - 0.9, e["name"]))
+        if e["name"] == "play": phases += [(e["t"] - 0.35, "play"), (k["full"] + 0.6, "watch")]
+        elif e["name"] in ("drums", "texture"): phases.append((e["t"] - 0.6, e["name"]))
+    phases.sort()
     cur, start = phases[0][1], 0
     nxt = k["end_card"]
     for i, (a, name) in enumerate(phases):
@@ -393,13 +428,22 @@ def compose(webm, k, spec, out):
         if len(buf) == frame_bytes: last = buf
         src = Image.frombuffer("RGB", (sw, sh), last, "raw", "RGB", 0, 1)
         z, fx, fy = camera_at(kf, t)
-        for e in ev:   # punch-in on the drums
-            if e["name"] == "drums" and 0 < t - e["t"] < 0.5: z *= 1 + 0.06 * math.sin(math.pi * (t - e["t"]) / 0.5)
         if cam is None: cam = [z, fx, fy]
         else:
-            a = 1 - math.exp(-7 / FPS)
+            a = 1 - math.exp(-11 / FPS)   # quick camera: the cuts should feel snappy
             cam = [c + (v - c) * a for c, v in zip(cam, (z, fx, fy))]
         z, fx, fy = cam
+        shake = (0.0, 0.0)
+        for e in ev:   # the drop: a hard punch-in with a little shake
+            dt = t - e["t"]
+            if e["name"] == "drums" and 0 <= dt < 0.45:
+                z *= 1 + 0.16 * math.sin(math.pi * dt / 0.45) * (1 - dt / 0.45)
+                amp = 9 * (1 - dt / 0.45)
+                shake = (amp * math.sin(dt * 90), amp * math.cos(dt * 70))
+            if e["name"] == "texture" and 0 <= dt < 0.4:
+                z *= 1 + 0.06 * math.sin(math.pi * dt / 0.4)
+        z *= beat_pulse(k, t)
+        fx += shake[0] / z; fy += shake[1] / z
         rw = VW / z; rh = rw * wh / ww
         rh = min(rh, VH); rw = rh * ww / wh
         fx = min(max(fx, rw / 2), VW - rw / 2); fy = min(max(fy, rh / 2), VH - rh / 2)
@@ -423,6 +467,12 @@ def compose(webm, k, spec, out):
         s = max(26, min(54, int(22 * m)))
         if any(e["t"] - 0.06 <= t < e["t"] + 0.12 for e in ev): s = int(s * 0.85)
         win.alpha_composite(cur.resize((s, s), Image.LANCZOS), (int(px - 2), int(py - 2))) if -60 < px < ww and -60 < py < wh else None
+        for e in ev:   # a flash on each drop
+            dt = t - e["t"]
+            if e["name"] in ("drums", "texture") and 0 <= dt < 0.22:
+                col = (255, 255, 255) if e["name"] == "drums" else PINK
+                fl = Image.new("RGBA", win.size, col + (int((110 if e["name"] == "drums" else 70) * (1 - dt / 0.22)),))
+                win = Image.alpha_composite(win, fl)
         frame = bg.copy()
         frame.paste(win, (wx, wy), mask)
         dr = ImageDraw.Draw(frame)
@@ -431,7 +481,8 @@ def compose(webm, k, spec, out):
         if t < k["end_card"] + 0.3:
             s_, a_, b_ = headline_for(k, d, t)
             fi, fo = min(1, (t - a_) / 0.35), min(1, (b_ - t) / 0.3)
-            al = ease(min(fi, fo)) if a_ > 0 else ease(min(1, fo))
+            fi = min(1, (t - a_) / 0.18) if a_ > 0 else 1
+            al = ease(min(fi, fo))
             lay = Image.new("RGBA", (W, 300), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
             for j, ln in enumerate(wrap(ld, s_, f_head, W - 120)[:2]):
                 text_c(ld, 20 + j * 100 + (1 - ease(fi)) * 24, ln, f_head, PAPER + (255,))
@@ -441,7 +492,7 @@ def compose(webm, k, spec, out):
         act = [e for e in ev if e["t"] <= t <= e["end"]]
         if act:
             e = act[-1]
-            fi, fo = min(1, (t - e["t"]) / 0.2), min(1, (e["end"] - t) / 0.25)
+            fi, fo = min(1, (t - e["t"]) / 0.14), min(1, (e["end"] - t) / 0.2)
             pw = dr.textlength(e["label"], font=f_pill) + 72
             pl = Image.new("RGBA", (int(pw), 78), (0, 0, 0, 0)); pd = ImageDraw.Draw(pl)
             pd.rounded_rectangle([0, 0, pw - 1, 77], 39, fill=PINK + (255,))

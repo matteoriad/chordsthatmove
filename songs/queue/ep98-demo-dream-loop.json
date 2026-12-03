@@ -35,17 +35,14 @@
   "key": "G-major",
   "sound": "dream-pad",
   "theme": "paper",
-  "drums": null,
+  "drums": "funky",
   "texture": {
    "pattern": "sparkle",
    "sound": "sample:tex-softkeys"
   },
   "order": [
+   "drums",
    "texture"
-  ],
-  "headlines": {
-   "texture": "Sprinkle some keys."
-  },
-  "watch_seconds": 5.0
+  ]
  }
 }

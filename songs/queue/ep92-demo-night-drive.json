@@ -39,10 +39,6 @@
   "texture": null,
   "order": [
    "drums"
-  ],
-  "headlines": {
-   "drums": "Now: funky drums."
-  },
-  "watch_seconds": 5.0
+  ]
  }
 }

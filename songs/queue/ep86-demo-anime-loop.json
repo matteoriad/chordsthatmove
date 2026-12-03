@@ -35,18 +35,14 @@
   "key": "C-major",
   "sound": "vapor",
   "theme": "riso",
-  "drums": "mellow",
+  "drums": "funky",
   "texture": {
    "pattern": "climb",
    "sound": "sample:tex-marimba"
   },
   "order": [
-   "texture",
-   "drums"
-  ],
-  "headlines": {
-   "texture": "Add a marimba.",
-   "drums": "Now some drums."
-  }
+   "drums",
+   "texture"
+  ]
  }
 }

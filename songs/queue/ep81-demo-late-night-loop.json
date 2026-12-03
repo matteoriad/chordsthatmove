@@ -35,7 +35,7 @@
   "key": "A-minor",
   "sound": "lush-pad",
   "theme": "night",
-  "drums": "groove",
+  "drums": "funky",
   "texture": {
    "pattern": "arpeggio",
    "sound": "sample:tex-harp"
