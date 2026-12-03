@@ -37,8 +37,8 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 ROOT = os.path.dirname(os.path.abspath(__file__))
 FONTS = os.path.join(ROOT, "fonts")
 SITE = os.environ.get("DEMO_SITE", "https://chordsthatmove.com")
-VW, VH = 900, 1200            # browser viewport (CSS px): the whole studio fits, portrait
-DSF = 2                       # device scale factor: sharp when zoomed in
+VW, VH = 900, 1320            # browser viewport (CSS px): the whole studio fits, with room below "Next chord" for the close-ups
+DSF = float(os.environ.get("DEMO_DSF", "1.5"))   # device scale factor of the picture pass (2 dropped to ~6-16 fps)
 W, H, FPS = 1080, 1920, 30
 WIN = (40, 470, 1000, 1300)   # where the browser sits in the reel: x, y, w, h
 INK, PAPER, MUTED, PINK = (11, 11, 16), (242, 242, 245), (138, 138, 153), (255, 122, 168)
@@ -75,12 +75,12 @@ JS_CAPTURE = """() => new Promise((resolve) => {
         preferCurrentTab: true, selfBrowserSurface: 'include'});
       b.remove();
       const chunks = []; window.__chunks = chunks;
-      // VP8: far cheaper to encode than VP9, so the page's audio thread isn't starved (VP9 made the
-      // sound crackle once drums and texture were on, on the 4-core GitHub runner)
+      // VP9 at 1.5x: measured ~28 fps on 2 cores (VP8 at 2x: under 3 fps, H.264 ~26, VP9 at 2x ~16).
+      // The sound comes from a separate light pass, so the encoder's load doesn't matter for it.
       const audioOnly = __AUDIO_ONLY__;
       const mr = audioOnly
         ? new MediaRecorder(new MediaStream(s.getAudioTracks()), {mimeType: 'audio/webm;codecs=opus', audioBitsPerSecond: 256000})
-        : new MediaRecorder(s, {mimeType: 'video/webm;codecs=vp8,opus', videoBitsPerSecond: 8e6, audioBitsPerSecond: 256000});
+        : new MediaRecorder(s, {mimeType: 'video/webm;codecs=vp9,opus', videoBitsPerSecond: 8e6, audioBitsPerSecond: 256000});
       mr.ondataavailable = e => e.data.size && chunks.push(e.data);
       window.__done = new Promise(r => mr.onstop = r);
       window.__mr = mr; window.__stream = s;
@@ -94,7 +94,7 @@ JS_CAPTURE = """() => new Promise((resolve) => {
 
 
 def capture_js(audio_only):
-    w, h, fps = (VW, VH, 5) if audio_only else (VW * DSF, VH * DSF, 30)
+    w, h, fps = (VW, VH, 5) if audio_only else (int(VW * DSF), int(VH * DSF), 30)
     return (JS_CAPTURE.replace("__W__", str(w)).replace("__H__", str(h)).replace("__FPS__", str(fps))
             .replace("__AUDIO_ONLY__", "true" if audio_only else "false"))
 
@@ -220,10 +220,10 @@ async def _record(spec, site, webm, audio_only=False):
 
         # Matteo, 2026-12-03: open on the close-up of the clicks and keep it fast: click, click, click,
         # a glance at the chords, Play, zoom out, then the drums drop.
-        t = 0.35
+        t = 0.8                   # a beat to settle on the close-up before the first click
         for c in spec["chords"][1:]:
-            await click("add:" + pretty(c["name"]), "chord", "+ " + pretty(c["name"]), t, t + 0.38)
-            t += 0.4
+            await click("add:" + pretty(c["name"]), "chord", "+ " + pretty(c["name"]), t, t + 0.55)
+            t += 0.62
         t_chords = t - 0.2        # the camera shows the new chord row
         t += 1.0
         await click("Play", "play", "PLAY", t, t + 0.9)
@@ -256,6 +256,17 @@ def record(spec, webm, site=SITE, audio_only=False):
     return asyncio.run(_record(spec, site, webm, audio_only))
 
 
+def frozen(path, start=0.0):
+    """Seconds of video after `start` (the Play click: from there the page animates all the time)
+    that arrived as gaps (> 80 ms between frames): the recording froze there. Tab capture only
+    sends a frame when the page repaints, so gaps before Play are normal."""
+    out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "packet=pts_time",
+                          "-of", "csv=p=0", path], capture_output=True, text=True).stdout.split()
+    ts = sorted(float(x) for x in out if x not in ("", "N/A") and float(x) >= start)
+    gaps = [b - a for a, b in zip(ts, ts[1:]) if b - a > 0.08]
+    return round(sum(gaps), 2), len(gaps)
+
+
 def dropouts(path):
     """Number of audio dropouts (5 ms holes in otherwise loud sound): crackle from a starved page."""
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vn", "-ac", "1", "-ar", "48000", "-f", "f32le", "-"],
@@ -286,16 +297,17 @@ def keyframes(k):
     kf = []
     for i, e in enumerate(chords):   # close-up on each click, the camera hopping from chord to chord
         x, y = ctr(e)
-        kf += [(0 if i == 0 else e["t"] - 0.22, 2.5, x, y - 20), (e["t"] + 0.08, 2.5, x, y - 20)]
+        if i == 0: kf.append((0, 2.0, x + 40, y + 10))   # a slow push-in before the first click
+        kf += [(e["t"] - 0.38, 2.2, x, y + 10), (e["t"] + 0.1, 2.2, x, y + 10)]
     cv = k.get("chords_view", chords[-1]["t"] + 0.2 if chords else 0)
     kf += [(cv + 0.25, 1.75, 330, 380), (cv + 0.85, 1.75, 330, 380)]   # the progression they just built
     for e in ev:
         if e["name"] == "play":
             x, y = ctr(e)
-            kf += [(e["t"] - 0.3, 2.6, x + 70, y), (e["t"] + 0.3, 2.6, x + 70, y), (k["full"] + 0.8, *FULL)]
+            kf += [(e["t"] - 0.3, 2.3, x + 70, y), (e["t"] + 0.3, 2.3, x + 70, y), (k["full"] + 0.8, *FULL)]
         elif e["name"] in ("drums", "texture"):
             x, y = ctr(e)
-            kf += [(e["t"] - 0.75, *FULL), (e["t"] - 0.2, 2.2, x, y), (e["t"] + 0.25, 2.2, x, y), (e["t"] + 0.9, *FULL)]
+            kf += [(e["t"] - 0.75, *FULL), (e["t"] - 0.2, 2.0, x, y), (e["t"] + 0.25, 2.0, x, y), (e["t"] + 0.9, *FULL)]
     kf.append((k["length"] + 1, *FULL))
     kf.sort(key=lambda r: r[0])
     return kf
@@ -456,7 +468,7 @@ def compose(webm, k, spec, out, audio=None, audio_shift=0.0):
         z, fx, fy = camera_at(kf, t)
         if cam is None: cam = [z, fx, fy]
         else:
-            a = 1 - math.exp(-11 / FPS)   # quick camera: the cuts should feel snappy
+            a = 1 - math.exp(-9 / FPS)   # quick but smooth camera
             cam = [c + (v - c) * a for c, v in zip(cam, (z, fx, fy))]
         z, fx, fy = cam
         shake = (0.0, 0.0)
@@ -555,7 +567,15 @@ def render(spec, out, site=SITE):
         subprocess.run([sys.executable, "-m", "playwright", "install", "chromium"], check=True)
     with tempfile.TemporaryDirectory() as tmp:
         webm = os.path.join(tmp, "rec.webm")
-        k = record(spec, webm, site)
+        for i in range(2):   # the picture: a second try if it froze for more than half a second
+            k = record(spec, webm, site)
+            fz = frozen(webm, next(e["t"] for e in k["events"] if e["name"] == "play") + 0.2)
+            log(f"picture pass {i + 1}: frozen {fz[0]} s in {fz[1]} gaps")
+            if fz[0] <= 0.5: break
+            if i == 0: shutil.copyfile(webm, webm + ".1"); k1, fz1 = k, fz
+        else:
+            if fz1[0] < fz[0]: shutil.move(webm + ".1", webm); k = k1
+        if os.environ.get("DEMO_KEEP"): shutil.copyfile(webm, out + ".rec.webm")
         json.dump(k, open(out + ".log.json", "w"), indent=1)
         # the sound: a light audio-only pass (up to 3 tries, the cleanest wins; the picture pass's
         # own sound is the fallback)
