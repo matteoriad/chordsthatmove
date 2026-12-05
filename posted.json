@@ -1683,6 +1683,18 @@
   "ig_shortcode": "DglOEvhhHR9",
   "permalink": "https://www.instagram.com/reel/DglOEvhhHR9/",
   "posted_at": "2026-12-05T21:14:33+00:00",
-  "demo": true
+  "demo": true,
+  "youtube": {
+   "id": "74_LH0NJCp0",
+   "url": "https://youtube.com/shorts/74_LH0NJCp0",
+   "via": "chrome",
+   "posted_at": "2026-12-05"
+  },
+  "tiktok": {
+   "publish_id": "7715966963826117910",
+   "url": "https://www.tiktok.com/@chordsthatmove/video/7715966963826117910",
+   "via": "chrome",
+   "posted_at": "2026-12-05"
+  }
  }
 ]
