@@ -11,5 +11,18 @@
   ],
   "via": "chrome",
   "posted_at": "2026-12-04T12:17:54Z"
+ },
+ {
+  "date": "2026-12-06",
+  "id": "years",
+  "question": "How long have you been playing?",
+  "answers": [
+   "Less than a year",
+   "1–3 years",
+   "3–10 years",
+   "10+ years"
+  ],
+  "via": "phone",
+  "posted_at": "2026-12-06T14:17:25Z"
  }
 ]
