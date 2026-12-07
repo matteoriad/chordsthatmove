@@ -1,0 +1,82 @@
+{
+ "title": "Boulevard of Broken Dreams",
+ "artist": "Green Day",
+ "key": "F minor",
+ "bpm": 84,
+ "episode": 93,
+ "accent": "#FF7AA8",
+ "handle": "@chordsthatmove",
+ "guess": true,
+ "hook": "Minor key. *One chord shouldn't be major.*",
+ "hook_focus": 3,
+ "cover_text": "One chord that *shouldn't be major*",
+ "question": "Got it within 3 chords? Be honest 👇",
+ "hashtag": "boulevardofbrokendreams",
+ "chords": [
+  {
+   "name": "Fm",
+   "roman": "i",
+   "tag": "home",
+   "bars": 0.5,
+   "text": "*F minor*: lonely, steady steps."
+  },
+  {
+   "name": "Ab",
+   "roman": "III",
+   "tag": "relative major",
+   "bars": 0.5,
+   "text": "*A♭*: still walking."
+  },
+  {
+   "name": "Eb",
+   "roman": "♭VII",
+   "tag": "step down",
+   "bars": 0.5,
+   "text": "*E♭*: the road goes on."
+  },
+  {
+   "name": "Bb",
+   "roman": "IV",
+   "tag": "dorian",
+   "bars": 0.5,
+   "text": "*B♭ major*: D, not D♭. Light breaks in.",
+   "focus_note": "D"
+  },
+  {
+   "name": "Fm",
+   "roman": "i",
+   "tag": "home",
+   "bars": 0.5,
+   "text": "*F minor* again: back to walking."
+  },
+  {
+   "name": "Ab",
+   "roman": "III",
+   "tag": "relative major",
+   "bars": 0.5,
+   "text": "*A♭*: same steps."
+  },
+  {
+   "name": "Eb",
+   "roman": "♭VII",
+   "tag": "step down",
+   "bars": 0.5,
+   "text": "*E♭*: on and on."
+  },
+  {
+   "name": "Bb",
+   "roman": "IV",
+   "tag": "dorian",
+   "bars": 0.5,
+   "text": "*B♭ major* once more."
+  }
+ ],
+ "cut": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "unison": true
+}

@@ -1,0 +1,48 @@
+{
+ "episode": 92,
+ "artist": "chords that move",
+ "accent": "#FF7AA8",
+ "handle": "@chordsthatmove",
+ "unison": true,
+ "title": "Anime loop",
+ "key": "C major",
+ "bpm": 92,
+ "hook": "The *anime* progression in 4 clicks.",
+ "question": "Name an anime opening that uses this 👇",
+ "chords": [
+  {
+   "name": "F",
+   "roman": "IV",
+   "bars": 1
+  },
+  {
+   "name": "G",
+   "roman": "V",
+   "bars": 1
+  },
+  {
+   "name": "Em",
+   "roman": "iii",
+   "bars": 1
+  },
+  {
+   "name": "Am",
+   "roman": "vi",
+   "bars": 1
+  }
+ ],
+ "demo": {
+  "key": "C-major",
+  "sound": "vapor",
+  "theme": "riso",
+  "drums": "funky",
+  "texture": {
+   "pattern": "climb",
+   "sound": "sample:tex-marimba"
+  },
+  "order": [
+   "drums",
+   "texture"
+  ]
+ }
+}

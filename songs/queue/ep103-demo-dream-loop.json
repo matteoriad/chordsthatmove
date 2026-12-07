@@ -1,0 +1,48 @@
+{
+ "episode": 103,
+ "artist": "chords that move",
+ "accent": "#FF7AA8",
+ "handle": "@chordsthatmove",
+ "unison": true,
+ "title": "Dream loop",
+ "key": "G major",
+ "bpm": 76,
+ "hook": "The *minor iv* trick, in 4 clicks.",
+ "question": "Does the last chord feel sad or warm to you? 👇",
+ "chords": [
+  {
+   "name": "G",
+   "roman": "I",
+   "bars": 1
+  },
+  {
+   "name": "Em",
+   "roman": "vi",
+   "bars": 1
+  },
+  {
+   "name": "C",
+   "roman": "IV",
+   "bars": 1
+  },
+  {
+   "name": "Cm",
+   "roman": "iv",
+   "bars": 1
+  }
+ ],
+ "demo": {
+  "key": "G-major",
+  "sound": "dream-pad",
+  "theme": "paper",
+  "drums": "funky",
+  "texture": {
+   "pattern": "sparkle",
+   "sound": "sample:tex-softkeys"
+  },
+  "order": [
+   "drums",
+   "texture"
+  ]
+ }
+}

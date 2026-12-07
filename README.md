@@ -1,6 +1,6 @@
 # chords that move: daily reel pipeline
 
-Three times a day (08:30, 17:30 and 21:30 Berlin time; four, with 12:30, until 2026-12-03), GitHub Actions picks the next song in `songs/queue/`,
+Twice a day (08:30 and 21:30 Berlin time since 2026-12-08; three or four times a day before), GitHub Actions picks the next song in `songs/queue/`,
 renders the reel (voice lines + synth audio) and its cover, and publishes it to
 Instagram as a Reel, then to YouTube Shorts and TikTok. Nothing runs on your laptop.
 
@@ -50,7 +50,7 @@ In the Instagram app: Settings → Account type and tools → **Switch to profes
 ### 4. Test, then go live
 - Actions → **Daily reel** → Run workflow with **dry run** ticked → download the `reel` artifact and check it.
 - Run it again with dry run unticked to post episode 1 right away.
-- From then on it posts by itself three times a day (08:30, 17:30 and 21:30 Berlin). If a run fails, GitHub emails you.
+- From then on it posts by itself twice a day (08:30 and 21:30 Berlin). If a run fails, GitHub emails you.
 
 ## YouTube Shorts and TikTok
 
@@ -184,7 +184,7 @@ well; lower and twice as slow as the first version, 2 beats from the middle voic
 Audition everything: `python3 sounds/catalog.py OUTDIR`.
 
 ## Tool demos (every 2 days, since 2026-12-03)
-About every sixth episode (≈ one every two days at three posts a day, in the 17:30 slot) is a demo of
+About every seventh episode (≈ two a week at two posts a day) is a demo of
 the jam tool instead of a song reel: `songs/queue/epNN-demo-<name>.json` with a `"demo"` block
 (format in the docstring of `demoreel.py`). `demoreel.py` records the live studio
 (chordsthatmove.com/jam) in headless Chrome on the GitHub runner, sound included: it starts zoomed in
@@ -234,9 +234,32 @@ ticked as well, extend it, read the Page token again with `me/accounts`, and rep
 `IG_ACCESS_TOKEN` secret. Then Actions → Weekly report → Run workflow to try it.
 Python's `requests` is the only dependency, so the run takes under a minute.
 
+## Growth rules (month-1 analysis, 2026-12-07)
+From the analysis of all 84 reels on Instagram, TikTok and YouTube (full report in the claude.ai
+Project "Chords That move", `claude/analytics-2026-12-07.md`). The refill task follows these.
+- **Two jobs.** Every episode is either *reach* (song breakdowns, guess the song, re-releases: get
+  strangers to watch to the end) or *convert* (jams, tool demos: saves, follows, jam-tool clicks).
+  Mix: about 2 reach : 1 convert, never two convert episodes in a row.
+- **The chords must be the song's hook**: piano ballads and famous chord loops (Canon in D, Someone You
+  Loved, The Scientist, Last Christmas, Fly Me to the Moon). Songs known for a riff, a solo or a vocal
+  line (Paint It Black, Hotel California solo, Megalovania) lag on every platform.
+- **Reach episodes are 12–18 s** including the one-note intro. Completion is what YouTube and TikTok push.
+- **Hooks are short statements** (3–7 words, one concrete claim): "An apology in three chords",
+  "Four chords. Every single December." No questions of the "Why do these chords feel like…" kind.
+- **Season:** one Christmas song a day until 24 Dec, none after 26 Dec.
+- **Platforms disagree** on single songs (rank correlation ≤ 0.18), so judge the recipe, not one result.
+
+### Re-releases (TikTok and YouTube only)
+The early episodes were uploaded to TikTok and YouTube in one batch on 11 Nov, while both accounts had
+no audience, and stalled at 170–2,000 views. Their best songs come back as new episodes in the current
+style (new hook, ≤ 18 s, one-note intro), at most 3 a week. Such an episode has
+`"platforms": ["tiktok", "youtube"]` in its queue file (and sketch): the posting task skips Instagram
+for it, where the original already ran, and records it in `posted.json` with `"instagram": "skipped"`.
+Episodes without `"platforms"` go to all three.
+
 ## Your own videos (schedule.json)
 When you post a video by hand, list its slot in `schedule.json` under `"own"`
-(`"2026-11-23 21:30"`, Berlin time, one of the three gate slots). The automated reel skips that
+(`"2026-11-23 21:30"`, Berlin time, one of the two gate slots). The automated reel skips that
 slot, so the queue lasts longer.
 
 ## Pausing

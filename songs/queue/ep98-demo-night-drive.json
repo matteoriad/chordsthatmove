@@ -1,0 +1,44 @@
+{
+ "episode": 98,
+ "artist": "chords that move",
+ "accent": "#FF7AA8",
+ "handle": "@chordsthatmove",
+ "unison": true,
+ "title": "Night drive",
+ "key": "D minor",
+ "bpm": 100,
+ "hook": "One *borrowed* chord makes it cinematic.",
+ "question": "Guitar or synth over this one? 👇",
+ "chords": [
+  {
+   "name": "Dm",
+   "roman": "i",
+   "bars": 1
+  },
+  {
+   "name": "Bb",
+   "roman": "VI",
+   "bars": 1
+  },
+  {
+   "name": "C",
+   "roman": "VII",
+   "bars": 1
+  },
+  {
+   "name": "A",
+   "roman": "V",
+   "bars": 1
+  }
+ ],
+ "demo": {
+  "key": "D-minor",
+  "sound": "supersaw",
+  "theme": "blueprint",
+  "drums": "funky",
+  "texture": null,
+  "order": [
+   "drums"
+  ]
+ }
+}

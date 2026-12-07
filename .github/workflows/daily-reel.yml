@@ -2,7 +2,7 @@ name: Daily reel
 
 on:
   schedule:
-    # Targets: 08:30, 17:30 and 21:30 Berlin (pipeline/gate.py SLOTS). Cron is UTC and GitHub drops
+    # Targets: 08:30 and 21:30 Berlin (pipeline/gate.py SLOTS). Cron is UTC and GitHub drops
     # runs at the top of the hour, so fire at :41 every hour (covers CET and CEST);
     # pipeline/gate.py waits for the slot and makes sure only one run posts per slot
     # (the others are backups or skip).
@@ -39,7 +39,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Posting window (08:30, 17:30, 21:30 Berlin)
+      - name: Posting window (08:30, 21:30 Berlin)
         id: gate
         env:
           EVENT: ${{ github.event_name }}

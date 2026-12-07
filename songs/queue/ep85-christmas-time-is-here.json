@@ -1,0 +1,49 @@
+{
+ "title": "Christmas Time Is Here",
+ "artist": "Vince Guaraldi",
+ "key": "F major",
+ "bpm": 72,
+ "unison": true,
+ "beats_per_bar": 3,
+ "episode": 85,
+ "accent": "#FF7AA8",
+ "handle": "@chordsthatmove",
+ "hook": "The *one jazz chord* that sounds like snow",
+ "hook_focus": 1,
+ "cover_text": "The jazz chord that *sounds like snow*",
+ "question": "Do you watch Charlie Brown every December? 👇",
+ "hashtag": "charliebrownchristmas",
+ "chords": [
+  {
+   "name": "Fmaj7",
+   "roman": "Imaj7",
+   "tag": "home",
+   "bars": 1,
+   "text": "*F major 7*: soft and warm, in 3/4.",
+   "notes": [
+    "F2",
+    "C4",
+    "E4",
+    "G4",
+    "A4",
+    "C5"
+   ]
+  },
+  {
+   "name": "Eb7",
+   "roman": "♭VII7",
+   "tag": "borrowed",
+   "bars": 1,
+   "text": "E slips to *D♭*: E♭7, a bluesy glow. A stays.",
+   "notes": [
+    "Eb2",
+    "Bb3",
+    "Db4",
+    "G4",
+    "A4",
+    "Eb5"
+   ],
+   "focus": 2
+  }
+ ]
+}

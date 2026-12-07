@@ -3,7 +3,7 @@
 
 Every reel of the last 14 days that is at least 48 h old is grouped by
   format  song breakdown · guess the song · jam over this · your own video (not in posted.json)
-  slot    08:30 · 17:30 · 21:30 · other (Berlin; 12:30 until 2026-12-03)
+  slot    08:30 · 21:30 · other (Berlin; 17:30 until 2026-12-07, 12:30 until 2026-12-03)
   look    Night · other theme (as recorded in posted.json when it was posted)
 and the report goes out as a GitHub issue (GitHub emails it) and into reports/YYYY-MM-DD.md.
 Followers are tracked in reports/followers.json, so the report shows the change since last week.
