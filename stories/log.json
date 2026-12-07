@@ -24,5 +24,18 @@
   ],
   "via": "phone",
   "posted_at": "2026-12-06T14:17:25Z"
+ },
+ {
+  "date": "2026-12-07",
+  "id": "goal",
+  "question": "What do you want to get better at?",
+  "answers": [
+   "Knowing why chords work",
+   "Writing my own songs",
+   "Improvising",
+   "Playing by ear"
+  ],
+  "via": "phone",
+  "posted_at": "2026-12-07T11:23:18Z"
  }
 ]
