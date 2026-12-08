@@ -1,5 +1,5 @@
 {
- "_note": "Slots under 'own' are for videos Matteo posts by hand; the automated posting skips them. Times are Berlin and must be one of the two slots (08:30, 21:30) since 2026-12-08. Since 2026-12-08 all posts are generated (Matteo will add his own videos later).",
+ "_note": "Slots under 'own' are for videos Matteo posts by hand; the automated posting skips them. Times are Berlin and must be one of the three slots (08:30, 17:30, 21:30) since 2026-12-08 afternoon (two, 08:30 and 21:30, earlier that day). All posts are generated for now (Matteo will add his own videos later).",
  "own": [
   {
    "slot": "2026-11-21 21:30",

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Decide whether this workflow run should post.
 
-Two posts a day since 2026-12-08: 08:30 and 21:30 Berlin (three, with 17:30, 2026-12-03 to 12-07; four, with 12:30, before).
+Three posts a day since 2026-12-08 afternoon: 08:30, 17:30 and 21:30 Berlin (two, without 17:30, on the morning of 12-08; three 12-03 to 12-07; four, with 12:30, before).
 Cron is UTC only and GitHub drops runs at the top of the hour under load, so the
 workflow fires at :41 every hour (covers CET and CEST). A run landing in the hour
 before a slot waits until the slot and posts; runs in the two hours after a slot
@@ -19,7 +19,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BER = ZoneInfo("Europe/Berlin")
-SLOTS = ((8, 30), (21, 30))   # posting times (hour, minute), Berlin time
+SLOTS = ((8, 30), (17, 30), (21, 30))   # posting times (hour, minute), Berlin time
 BACKUP = datetime.timedelta(hours=2)   # how long after a slot a missed post may still go out
 MIN_GAP = datetime.timedelta(hours=3)   # must stay below the 4 h spacing of the closest slots
 
