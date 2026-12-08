@@ -1788,6 +1788,18 @@
   "via": "chrome",
   "ig_shortcode": "DgrhppmBBSm",
   "permalink": "https://www.instagram.com/reel/DgrhppmBBSm/",
-  "posted_at": "2026-12-08T08:01:20+00:00"
+  "posted_at": "2026-12-08T08:01:20+00:00",
+  "tiktok": {
+   "publish_id": "7716840831545625878",
+   "url": "https://www.tiktok.com/@chordsthatmove/video/7716840831545625878",
+   "via": "chrome",
+   "posted_at": "2026-12-08T08:05:39+00:00"
+  },
+  "youtube": {
+   "id": "HrRaychiThw",
+   "url": "https://youtube.com/shorts/HrRaychiThw",
+   "via": "chrome",
+   "posted_at": "2026-12-08T08:05:39+00:00"
+  }
  }
 ]
