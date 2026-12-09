@@ -1,0 +1,80 @@
+{
+ "title": "Merry Xmas Everybody",
+ "artist": "Slade",
+ "key": "G major",
+ "bpm": 129,
+ "episode": 100,
+ "accent": "#FF7AA8",
+ "handle": "@chordsthatmove",
+ "unison": true,
+ "hook": "The *wrong-key chord* in every UK Christmas",
+ "hook_focus": 2,
+ "cover_text": "The *wrong-key chord*, every December",
+ "question": "Which other song does this B♭ remind you of? 👇",
+ "hashtag": "merryxmaseverybody",
+ "chords": [
+  {
+   "name": "G",
+   "roman": "I",
+   "tag": "home",
+   "bars": 1,
+   "text": "*G major*: glam, loud, festive.",
+   "notes": [
+    "G2",
+    "G3",
+    "B3",
+    "D4",
+    "G4",
+    "D5"
+   ]
+  },
+  {
+   "name": "Bm",
+   "roman": "iii",
+   "tag": "step up",
+   "bars": 1,
+   "text": "*B minor*: still bright.",
+   "notes": [
+    "B2",
+    "B3",
+    "D4",
+    "F#4",
+    "B4",
+    "F#5"
+   ],
+   "focus": 1
+  },
+  {
+   "name": "Bb",
+   "roman": "♭III",
+   "tag": "borrowed",
+   "bars": 1,
+   "text": "B slips to *B♭*: the shadow in the singalong",
+   "notes": [
+    "Bb2",
+    "Bb3",
+    "D4",
+    "F4",
+    "Bb4",
+    "F5"
+   ],
+   "focus": 1
+  },
+  {
+   "name": "D",
+   "roman": "V",
+   "tag": "pull",
+   "bars": 1,
+   "text": "*D major*: back to the party.",
+   "notes": [
+    "D3",
+    "A3",
+    "D4",
+    "F#4",
+    "A4",
+    "D5"
+   ],
+   "focus": 3
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "title": "Last Christmas",
+ "artist": "Wham!",
+ "key": "D major",
+ "bpm": 107,
+ "episode": 97,
+ "accent": "#FF7AA8",
+ "handle": "@chordsthatmove",
+ "unison": true,
+ "max_seconds": 17,
+ "hook": "Part 2: the bass *falls by fifths*",
+ "hook_focus": 2,
+ "cover_text": "Three falling fifths. *Every December.*",
+ "question": "Did you learn this one on guitar or piano? 👇",
+ "hashtag": "lastchristmas",
+ "chords": [
+  {
+   "name": "D",
+   "roman": "I",
+   "tag": "home",
+   "bars": 1,
+   "text": "*D major*: home, festive."
+  },
+  {
+   "name": "Bm",
+   "roman": "vi",
+   "tag": "memory",
+   "bars": 1,
+   "text": "Bass drops to *B*: the memory.",
+   "focus_note": "B"
+  },
+  {
+   "name": "Em",
+   "roman": "ii",
+   "tag": "fifth down",
+   "bars": 1,
+   "text": "B falls to *E*, then A, then D: home",
+   "focus_note": "E"
+  },
+  {
+   "name": "A",
+   "roman": "V",
+   "tag": "fifth down",
+   "bars": 1,
+   "text": "*A*: one more fifth down, back to D.",
+   "focus_note": "A"
+  }
+ ]
+}

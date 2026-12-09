@@ -1,0 +1,80 @@
+{
+ "title": "White Christmas",
+ "artist": "Bing Crosby",
+ "key": "A major",
+ "bpm": 90,
+ "episode": 88,
+ "accent": "#FF7AA8",
+ "handle": "@chordsthatmove",
+ "unison": true,
+ "hook": "One note drops. *Snow turns to memory.*",
+ "hook_focus": 3,
+ "cover_text": "One note drops: *pure nostalgia*",
+ "question": "Which other song uses this sad chord? 👇",
+ "hashtag": "whitechristmas",
+ "chords": [
+  {
+   "name": "A",
+   "roman": "I",
+   "tag": "home",
+   "bars": 1,
+   "text": "*A major*: home, warm, snowing.",
+   "notes": [
+    "A2",
+    "A3",
+    "C#4",
+    "E4",
+    "A4",
+    "E5"
+   ]
+  },
+  {
+   "name": "A7",
+   "roman": "I7",
+   "tag": "leans",
+   "bars": 1,
+   "text": "G joins in: *A7* leans toward D.",
+   "notes": [
+    "A2",
+    "A3",
+    "C#4",
+    "E4",
+    "G4",
+    "E5"
+   ],
+   "focus": 4
+  },
+  {
+   "name": "D",
+   "roman": "IV",
+   "tag": "lift",
+   "bars": 1,
+   "text": "*D major*: the lift.",
+   "notes": [
+    "D3",
+    "A3",
+    "D4",
+    "F#4",
+    "A4",
+    "D5"
+   ],
+   "focus": 3
+  },
+  {
+   "name": "Dm",
+   "roman": "iv",
+   "tag": "borrowed",
+   "bars": 1,
+   "text": "F♯ sinks to *F*: the Christmases you miss",
+   "notes": [
+    "D3",
+    "A3",
+    "D4",
+    "F4",
+    "A4",
+    "D5"
+   ],
+   "focus": 3
+  }
+ ]
+}

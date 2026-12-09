@@ -1,0 +1,48 @@
+{
+ "title": "Merry Xmas Everybody",
+ "artist": "Slade",
+ "key": "G major",
+ "bpm": 129,
+ "episode": 100,
+ "accent": "#FF7AA8",
+ "handle": "@chordsthatmove",
+ "unison": true,
+ "hook": "The *wrong-key chord* in every UK Christmas",
+ "hook_focus": 2,
+ "cover_text": "The *wrong-key chord*, every December",
+ "question": "Which other song does this B♭ remind you of? 👇",
+ "hashtag": "merryxmaseverybody",
+ "chords": [
+  {
+   "name": "G",
+   "roman": "I",
+   "tag": "home",
+   "bars": 1,
+   "text": "*G major*: glam, loud, festive."
+  },
+  {
+   "name": "Bm",
+   "roman": "iii",
+   "tag": "step up",
+   "bars": 1,
+   "text": "*B minor*: still bright.",
+   "focus_note": "B"
+  },
+  {
+   "name": "Bb",
+   "roman": "♭III",
+   "tag": "borrowed",
+   "bars": 1,
+   "text": "B slips to *B♭*: the shadow in the singalong",
+   "focus_note": "Bb"
+  },
+  {
+   "name": "D",
+   "roman": "V",
+   "tag": "pull",
+   "bars": 1,
+   "text": "*D major*: back to the party.",
+   "focus_note": "F#"
+  }
+ ]
+}

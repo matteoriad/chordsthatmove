@@ -1,0 +1,82 @@
+{
+ "title": "Snowman",
+ "artist": "Sia",
+ "key": "D♭ major",
+ "bpm": 70,
+ "episode": 93,
+ "accent": "#FF7AA8",
+ "handle": "@chordsthatmove",
+ "unison": true,
+ "hook": "One note climbs. *Here come the tears.*",
+ "hook_focus": 1,
+ "cover_text": "One note climbs: *here come the tears*",
+ "question": "Which song does this chord remind you of? 👇",
+ "hashtag": "snowman",
+ "layout": "classic",
+ "chords": [
+  {
+   "name": "F",
+   "roman": "V/vi",
+   "tag": "secondary dominant",
+   "bars": 0.5,
+   "text": "*F major*: an A♮ that doesn't belong in D♭.",
+   "notes": [
+    "F2",
+    "C4",
+    "F4",
+    "A4",
+    "C5",
+    "F5"
+   ],
+   "focus": 3
+  },
+  {
+   "name": "Bbm",
+   "roman": "vi",
+   "tag": "tears",
+   "bars": 0.5,
+   "text": "A♮ climbs to *B♭*: here come the tears",
+   "notes": [
+    "Bb2",
+    "Db4",
+    "F4",
+    "Bb4",
+    "Db5",
+    "F5"
+   ],
+   "focus": 3
+  },
+  {
+   "name": "Ab",
+   "roman": "V",
+   "tag": "pull",
+   "bars": 0.5,
+   "text": "*A♭*: holding it together.",
+   "notes": [
+    "Ab2",
+    "Ab3",
+    "C4",
+    "Eb4",
+    "Ab4",
+    "Eb5"
+   ],
+   "focus": 1
+  },
+  {
+   "name": "Db",
+   "roman": "I",
+   "tag": "home",
+   "bars": 0.5,
+   "text": "*D♭ major*: home, for now.",
+   "notes": [
+    "Db3",
+    "Ab3",
+    "Db4",
+    "F4",
+    "Ab4",
+    "Db5"
+   ],
+   "focus": 2
+  }
+ ]
+}
