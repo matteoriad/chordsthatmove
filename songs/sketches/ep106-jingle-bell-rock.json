@@ -1,0 +1,77 @@
+{
+ "title": "Jingle Bell Rock",
+ "artist": "Bobby Helms",
+ "key": "D major",
+ "bpm": 120,
+ "episode": 106,
+ "accent": "#FF7AA8",
+ "handle": "@chordsthatmove",
+ "unison": true,
+ "hook": "Creep's sad chord, *in Jingle Bell Rock*",
+ "hook_focus": 1,
+ "cover_text": "The *Creep chord* in Jingle Bell Rock",
+ "question": "Which other song uses IV to iv? 👇",
+ "hashtag": "jinglebellrock",
+ "cut": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "chords": [
+  {
+   "name": "G",
+   "roman": "IV",
+   "tag": "lift",
+   "bars": 1,
+   "text": "*G major*: bright time."
+  },
+  {
+   "name": "Gm",
+   "roman": "iv",
+   "tag": "borrowed",
+   "bars": 1,
+   "text": "B falls to *B♭*: a wink of sadness",
+   "focus_note": "Bb"
+  },
+  {
+   "name": "D",
+   "roman": "I",
+   "tag": "home",
+   "bars": 1,
+   "text": "B♭ slides to A: *home*.",
+   "focus_note": "A"
+  },
+  {
+   "name": "D7",
+   "roman": "I7",
+   "tag": "pull",
+   "bars": 1,
+   "text": "*D7*: a bluesy C pulls on.",
+   "focus_note": "C"
+  },
+  {
+   "name": "E7",
+   "roman": "V/V",
+   "tag": "push",
+   "bars": 2,
+   "text": "*E7*: G♯ pushes to A.",
+   "focus_note": "G#"
+  },
+  {
+   "name": "A",
+   "roman": "V",
+   "tag": "pull",
+   "bars": 1,
+   "text": "*A*: ready to rock."
+  },
+  {
+   "name": "A7",
+   "roman": "V7",
+   "tag": "pull",
+   "bars": 1,
+   "text": "*A7*: back to the verse."
+  }
+ ]
+}

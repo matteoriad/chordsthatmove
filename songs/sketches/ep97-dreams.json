@@ -4,7 +4,7 @@
  "key": "A minor",
  "bpm": 120,
  "unison": true,
- "episode": 96,
+ "episode": 97,
  "accent": "#FF7AA8",
  "handle": "@chordsthatmove",
  "hook": "Two chords. *Neither one is home.*",
@@ -19,15 +19,7 @@
    "roman": "VI",
    "tag": "floating",
    "bars": 1,
-   "text": "*F major 7*: drifting, no ground.",
-   "notes": [
-    "F2",
-    "A3",
-    "C4",
-    "F4",
-    "C5",
-    "E5"
-   ]
+   "text": "*F major 7*: drifting, no ground."
   },
   {
    "name": "G6",
@@ -35,15 +27,7 @@
    "tag": "no home",
    "bars": 1,
    "text": "*G6* leans toward A minor… and *never lands*.",
-   "notes": [
-    "G2",
-    "G3",
-    "D4",
-    "E4",
-    "B4",
-    "D5"
-   ],
-   "focus": 4
+   "focus_note": "B"
   }
  ]
 }

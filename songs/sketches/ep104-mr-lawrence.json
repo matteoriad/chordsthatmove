@@ -1,0 +1,56 @@
+{
+ "title": "Merry Christmas Mr. Lawrence",
+ "artist": "Ryuichi Sakamoto",
+ "key": "D♭ major",
+ "bpm": 105,
+ "episode": 104,
+ "accent": "#FF7AA8",
+ "handle": "@chordsthatmove",
+ "unison": true,
+ "guess": true,
+ "hook": "The V chord *refuses to go home*",
+ "hook_focus": 2,
+ "cover_text": "The chord that *dodges home*",
+ "question": "Got it within 3 chords? Be honest 👇",
+ "hashtag": "merrychristmasmrlawrence",
+ "chords": [
+  {
+   "name": "Gbmaj7",
+   "roman": "IVmaj7",
+   "tag": "float",
+   "bars": 1,
+   "text": "*G♭maj7*: snow light, no ground."
+  },
+  {
+   "name": "Ab7",
+   "roman": "V7",
+   "tag": "pull",
+   "bars": 1,
+   "text": "*A♭7*: everything says home next.",
+   "focus_note": "Gb"
+  },
+  {
+   "name": "Bbm7",
+   "roman": "vi7",
+   "tag": "deceptive",
+   "bars": 1,
+   "text": "A♭7 dodges home: *B♭ minor instead*",
+   "focus_note": "Bb"
+  },
+  {
+   "name": "Fm7",
+   "roman": "iii7",
+   "tag": "drift",
+   "bars": 1,
+   "text": "*F minor*: still not home.",
+   "focus_note": "Ab"
+  },
+  {
+   "name": "Gbmaj7",
+   "roman": "IVmaj7",
+   "tag": "float",
+   "bars": 1,
+   "text": "*G♭maj7*: back where it started."
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "title": "Happy Xmas (War Is Over)",
+ "artist": "John & Yoko",
+ "key": "A major",
+ "bpm": 148,
+ "beats_per_bar": 3,
+ "episode": 87,
+ "accent": "#FF7AA8",
+ "handle": "@chordsthatmove",
+ "unison": true,
+ "hook": "Same progression, *one key higher*",
+ "hook_focus": 5,
+ "cover_text": "Same chords. *One key up.*",
+ "question": "Did you ever notice it changes key? 👇",
+ "hashtag": "happyxmas",
+ "cut": [
+  3,
+  4,
+  5
+ ],
+ "chords": [
+  {
+   "name": "A",
+   "roman": "I",
+   "tag": "home",
+   "bars": 4,
+   "text": "*A major*: warm, a little tired."
+  },
+  {
+   "name": "Bm",
+   "roman": "ii",
+   "tag": "step up",
+   "bars": 4,
+   "text": "*B minor*: the question."
+  },
+  {
+   "name": "E",
+   "roman": "V",
+   "tag": "pull",
+   "bars": 4,
+   "text": "*E major*: leaning home.",
+   "focus_note": "G#"
+  },
+  {
+   "name": "A",
+   "roman": "I",
+   "tag": "home",
+   "bars": 4,
+   "text": "Back to *A*: first half done."
+  },
+  {
+   "name": "D",
+   "roman": "IV",
+   "tag": "new home",
+   "bars": 4,
+   "text": "*D* becomes home now.",
+   "focus_note": "D"
+  },
+  {
+   "name": "Em",
+   "roman": "ii",
+   "tag": "same move",
+   "bars": 4,
+   "text": "Same steps, *one key higher*: hope rises",
+   "focus_note": "G"
+  },
+  {
+   "name": "A",
+   "roman": "V",
+   "tag": "pull",
+   "bars": 4,
+   "text": "*A* now pulls to D.",
+   "focus_note": "C#"
+  },
+  {
+   "name": "D",
+   "roman": "I",
+   "tag": "home",
+   "bars": 4,
+   "text": "*D major*: the new home."
+  }
+ ]
+}

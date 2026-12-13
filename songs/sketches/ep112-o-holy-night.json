@@ -1,0 +1,70 @@
+{
+ "title": "O Holy Night",
+ "artist": "Mariah Carey",
+ "key": "E major",
+ "bpm": 174,
+ "beats_per_bar": 6,
+ "episode": 112,
+ "accent": "#FF7AA8",
+ "handle": "@chordsthatmove",
+ "unison": true,
+ "hook": "Three minor chords, *then the light*",
+ "hook_focus": 5,
+ "cover_text": "Three minor chords, *then the light*",
+ "question": "Mariah, Céline or a church choir? 👇",
+ "hashtag": "oholynight",
+ "chords": [
+  {
+   "name": "E",
+   "roman": "I",
+   "tag": "home",
+   "bars": 1,
+   "text": "*E major*: the verse ends."
+  },
+  {
+   "name": "C#m",
+   "roman": "vi",
+   "tag": "kneel",
+   "bars": 1,
+   "text": "B rises to *C♯*: the room goes quiet",
+   "focus_note": "C#"
+  },
+  {
+   "name": "G#m",
+   "roman": "iii",
+   "tag": "lower",
+   "bars": 1,
+   "text": "*G♯ minor*: deeper."
+  },
+  {
+   "name": "F#m",
+   "roman": "ii",
+   "tag": "lower",
+   "bars": 1,
+   "text": "*F♯ minor*: still kneeling."
+  },
+  {
+   "name": "C#m",
+   "roman": "vi",
+   "tag": "kneel",
+   "bars": 1,
+   "text": "*C♯ minor* again."
+  },
+  {
+   "name": "E/B",
+   "roman": "I6/4",
+   "tag": "rise",
+   "bars": 1,
+   "text": "Bass drops to *B*: the breath before the high note",
+   "focus_note": "B"
+  },
+  {
+   "name": "B7",
+   "roman": "V7",
+   "tag": "pull",
+   "bars": 1,
+   "text": "*B7*: here it comes.",
+   "focus_note": "A"
+  }
+ ]
+}

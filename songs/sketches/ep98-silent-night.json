@@ -1,0 +1,76 @@
+{
+ "title": "Silent Night",
+ "artist": "Franz Gruber",
+ "key": "C major",
+ "bpm": 156,
+ "beats_per_bar": 3,
+ "episode": 98,
+ "accent": "#FF7AA8",
+ "handle": "@chordsthatmove",
+ "unison": true,
+ "hook": "A lullaby in *three chords*",
+ "hook_focus": 3,
+ "cover_text": "The whole carol: *three chords*",
+ "question": "Could you play it right now? Three chords 👇",
+ "hashtag": "silentnight",
+ "cut": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "chords": [
+  {
+   "name": "C",
+   "roman": "I",
+   "tag": "home",
+   "bars": 4,
+   "text": "*C major*: calm, held breath."
+  },
+  {
+   "name": "G7",
+   "roman": "V7",
+   "tag": "pull",
+   "bars": 2,
+   "text": "*G7*: a gentle lean.",
+   "focus_note": "F"
+  },
+  {
+   "name": "C",
+   "roman": "I",
+   "tag": "home",
+   "bars": 2,
+   "text": "Back to *C*: all still.",
+   "focus_note": "E"
+  },
+  {
+   "name": "F",
+   "roman": "IV",
+   "tag": "rock",
+   "bars": 2,
+   "text": "E rises to *F*: the cradle rocks",
+   "focus_note": "F"
+  },
+  {
+   "name": "C",
+   "roman": "I",
+   "tag": "home",
+   "bars": 2,
+   "text": "*C* again: rocking back."
+  },
+  {
+   "name": "F",
+   "roman": "IV",
+   "tag": "rock",
+   "bars": 2,
+   "text": "*F*: rock forward."
+  },
+  {
+   "name": "C",
+   "roman": "I",
+   "tag": "home",
+   "bars": 2,
+   "text": "*C*: rock back."
+  }
+ ]
+}

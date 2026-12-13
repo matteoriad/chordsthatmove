@@ -1,0 +1,131 @@
+{
+ "title": "Wonderful Christmastime",
+ "artist": "Paul McCartney",
+ "key": "B major",
+ "bpm": 95,
+ "episode": 110,
+ "accent": "#FF7AA8",
+ "handle": "@chordsthatmove",
+ "unison": true,
+ "hook": "He sneaks home *through the back door*",
+ "hook_focus": 5,
+ "cover_text": "Home *through the back door*",
+ "question": "Which other song uses this ♭VII7 trick? 👇",
+ "hashtag": "wonderfulchristmastime",
+ "cut": [
+  3,
+  4,
+  5,
+  6
+ ],
+ "chords": [
+  {
+   "name": "C#m7",
+   "roman": "ii7",
+   "tag": "step",
+   "bars": 0.5,
+   "text": "*C♯m7*.",
+   "notes": [
+    "C#3",
+    "G#3",
+    "B3",
+    "E4",
+    "G#4",
+    "C#5"
+   ]
+  },
+  {
+   "name": "F#7",
+   "roman": "V7",
+   "tag": "pull",
+   "bars": 0.5,
+   "text": "*F♯7*.",
+   "notes": [
+    "F#2",
+    "A#3",
+    "C#4",
+    "E4",
+    "F#4",
+    "C#5"
+   ]
+  },
+  {
+   "name": "D#m7",
+   "roman": "iii7",
+   "tag": "step",
+   "bars": 0.5,
+   "text": "*D♯m7*.",
+   "notes": [
+    "D#3",
+    "A#3",
+    "C#4",
+    "D#4",
+    "F#4",
+    "D#5"
+   ]
+  },
+  {
+   "name": "G#m7",
+   "roman": "vi7",
+   "tag": "soft",
+   "bars": 0.5,
+   "text": "*G♯ minor*: soft, nostalgic.",
+   "notes": [
+    "G#2",
+    "G#3",
+    "B3",
+    "D#4",
+    "F#4",
+    "D#5"
+   ]
+  },
+  {
+   "name": "Emaj7",
+   "roman": "IVmaj7",
+   "tag": "lift",
+   "bars": 0.5,
+   "text": "*Emaj7*: the glow.",
+   "notes": [
+    "E2",
+    "G#3",
+    "B3",
+    "E4",
+    "B4",
+    "D#5"
+   ],
+   "focus": 5
+  },
+  {
+   "name": "A7",
+   "roman": "♭VII7",
+   "tag": "backdoor",
+   "bars": 0.5,
+   "text": "G♯ slips to *G*: home through the back door",
+   "notes": [
+    "A2",
+    "G3",
+    "A3",
+    "E4",
+    "A4",
+    "C#5"
+   ],
+   "focus": 1
+  },
+  {
+   "name": "B",
+   "roman": "I",
+   "tag": "home",
+   "bars": 1,
+   "text": "*B major*: home, by surprise.",
+   "notes": [
+    "B2",
+    "B3",
+    "D#4",
+    "F#4",
+    "B4",
+    "F#5"
+   ],
+   "focus": 3
+  }
+ ]
+}

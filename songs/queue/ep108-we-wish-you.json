@@ -1,0 +1,164 @@
+{
+ "title": "We Wish You a Merry Christmas",
+ "artist": "Trad.",
+ "key": "G major",
+ "bpm": 120,
+ "beats_per_bar": 3,
+ "episode": 108,
+ "accent": "#FF7AA8",
+ "handle": "@chordsthatmove",
+ "unison": true,
+ "hook": "Every line *borrows a dominant*",
+ "hook_focus": 4,
+ "cover_text": "Every line *borrows a dominant*",
+ "question": "Did you play this one in school? 👇",
+ "hashtag": "wewishyouamerrychristmas",
+ "cut": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "chords": [
+  {
+   "name": "G",
+   "roman": "I",
+   "tag": "home",
+   "bars": 1,
+   "text": "*G major*: here we go.",
+   "notes": [
+    "G2",
+    "G3",
+    "B3",
+    "D4",
+    "G4",
+    "D5"
+   ]
+  },
+  {
+   "name": "C",
+   "roman": "IV",
+   "tag": "lift",
+   "bars": 1,
+   "text": "*C major*: a step up.",
+   "notes": [
+    "C3",
+    "G3",
+    "C4",
+    "E4",
+    "G4",
+    "C5"
+   ]
+  },
+  {
+   "name": "A7",
+   "roman": "V7/V",
+   "tag": "borrowed",
+   "bars": 1,
+   "text": "C rises to *C♯*: it leans into D",
+   "notes": [
+    "A2",
+    "G3",
+    "A3",
+    "E4",
+    "A4",
+    "C#5"
+   ],
+   "focus": 5
+  },
+  {
+   "name": "D",
+   "roman": "V",
+   "tag": "arrive",
+   "bars": 1,
+   "text": "*D major*: landed.",
+   "notes": [
+    "D3",
+    "A3",
+    "D4",
+    "F#4",
+    "A4",
+    "D5"
+   ],
+   "focus": 2
+  },
+  {
+   "name": "B7",
+   "roman": "V7/vi",
+   "tag": "borrowed",
+   "bars": 1,
+   "text": "D rises to *D♯*: it leans into E minor",
+   "notes": [
+    "B2",
+    "A3",
+    "B3",
+    "F#4",
+    "B4",
+    "D#5"
+   ],
+   "focus": 5
+  },
+  {
+   "name": "Em",
+   "roman": "vi",
+   "tag": "arrive",
+   "bars": 1,
+   "text": "*E minor*: one step higher again.",
+   "notes": [
+    "E2",
+    "B3",
+    "E4",
+    "G4",
+    "B4",
+    "E5"
+   ],
+   "focus": 2
+  },
+  {
+   "name": "C",
+   "roman": "IV",
+   "tag": "lift",
+   "bars": 0.3333333333333333,
+   "text": "*C*.",
+   "notes": [
+    "C3",
+    "C4",
+    "E4",
+    "G4",
+    "C5",
+    "G5"
+   ]
+  },
+  {
+   "name": "D7",
+   "roman": "V7",
+   "tag": "pull",
+   "bars": 0.6666666666666666,
+   "text": "*D7*: home next.",
+   "notes": [
+    "D3",
+    "C4",
+    "D4",
+    "A4",
+    "D5",
+    "F#5"
+   ]
+  },
+  {
+   "name": "G",
+   "roman": "I",
+   "tag": "home",
+   "bars": 1,
+   "text": "*G*: and a happy new year.",
+   "notes": [
+    "G2",
+    "D4",
+    "G4",
+    "B4",
+    "D5",
+    "G5"
+   ]
+  }
+ ]
+}
