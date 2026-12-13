@@ -1935,6 +1935,18 @@
   "via": "chrome",
   "ig_shortcode": "Dg4ekfchIgw",
   "permalink": "https://www.instagram.com/reel/Dg4ekfchIgw/",
-  "posted_at": "2026-12-13T08:44:40+00:00"
+  "posted_at": "2026-12-13T08:44:40+00:00",
+  "tiktok": {
+   "publish_id": "7718706998950317334",
+   "url": "https://www.tiktok.com/@chordsthatmove/video/7718706998950317334",
+   "via": "chrome",
+   "posted_at": "2026-12-13T08:45:35+00:00"
+  },
+  "youtube": {
+   "id": "9HL8CWBk_Dw",
+   "url": "https://youtube.com/shorts/9HL8CWBk_Dw",
+   "via": "chrome",
+   "posted_at": "2026-12-13T08:46:45+00:00"
+  }
  }
 ]
