@@ -234,6 +234,73 @@ def amb_grains():
     return [x * ENV for x in (L, R)]
 
 
+# ------------------------------------------------------------------ bloom sounds --
+# The "chord bloom" sounds of BPM Calc (bpmcalc.com/bloom, read from its Web Audio code; Matteo,
+# 2026-12-13). Each voice: two or three plain oscillators through its own resonant low-pass, panned
+# from left (lowest) to right (highest); saw and strings detune higher voices up to 35% wider and put
+# a sine an octave under the lowest voice. The filter opens with the chord's swell (lush_pad's curve).
+# The app plays the same thing (chordsthatmove_app public/audio/reel-engine.js, BLOOM): keep in step.
+# (wave, gain, cents, frequency ratio)
+BLOOM = {
+    "bloom-saw":     dict(osc=[(saw, 0.38, -7, 1), (saw, 0.38, 7, 1)], spread=True, sub=0.28, base=700, span=3100, q=1.6),
+    "bloom-strings": dict(osc=[(tri, 0.55, -5, 1), (saw, 0.25, 5, 1)], spread=True, sub=0.25, base=550, span=1850, q=1.1),
+    "bloom-organ":   dict(osc=[(sine, 0.58, 0, 1), (sine, 0.2, 0, 2), (sine, 0.08, 0, 3)], spread=False, sub=0.0, base=1400, span=2200, q=0.7),
+    "bloom-glass":   dict(osc=[(sine, 0.56, -2, 1), (tri, 0.24, 3, 2)], spread=False, sub=0.0, base=1800, span=2600, q=0.9),
+}
+BLOOM_BLOCK = 128   # the filter's cutoff is updated every 128 samples (the app does the same)
+
+
+def chord_swell():
+    """songreel.lush_pad's swell: half open, rises over the first 45% of each chord, eases back a little."""
+    open_ = np.zeros(N)
+    starts = list(SONG.starts)
+    for i, st in enumerate(starts):
+        en = starts[i + 1] if i + 1 < len(starts) else END
+        m = (T >= st) & (T < en + 0.5)
+        x = np.clip((T[m] - st) / max(0.4, en - st), 0, 1)
+        rise = np.clip(x / 0.45, 0, 1); rise = rise * rise * (3 - 2 * rise)
+        open_[m] = np.maximum(open_[m], 0.55 + 0.45 * rise - 0.25 * np.clip((x - 0.45) / 0.55, 0, 1))
+    return open_
+
+
+def bloom(cid):
+    b = BLOOM[cid]
+    rng = np.random.default_rng(3)
+    nu = SONG.nv - 1
+    X = np.zeros((nu, N))
+    pans = []
+    for u in range(nu):
+        m = midi_curve(u + 1)
+        P = 1 + (u / (nu - 1) if nu > 1 else 0) * 0.35 if b["spread"] else 1
+        for wave, g, cents, mult in b["osc"]:
+            X[u] += g * wave(phase(mult * hz(m + cents * P / 100)) + rng.random())
+        if u == 0 and b["sub"]:
+            X[u] += b["sub"] * sine(phase(0.5 * hz(m)))
+        pan = (u / (nu - 1)) * 2 - 1 if nu > 1 else 0
+        a = (pan * 0.55 + 1) * np.pi / 4
+        pans.append((np.cos(a), np.sin(a)))
+    bright = np.clip(0.35 + 0.75 * chord_swell(), 0.2, 1.4)
+    fc = np.maximum(220, b["base"] + b["span"] * bright * 0.55)
+    Y = np.zeros_like(X)
+    zi = np.zeros((nu, 2))
+    for i0 in range(0, N, BLOOM_BLOCK):   # RBJ low-pass, its cutoff moving block by block
+        w = 2 * np.pi * min(fc[i0], SR / 2.2) / SR
+        cs, al = np.cos(w), np.sin(w) / (2 * b["q"])
+        bb = np.array([(1 - cs) / 2, 1 - cs, (1 - cs) / 2]); aa = np.array([1 + al, -2 * cs, 1 - al])
+        Y[:, i0:i0 + BLOOM_BLOCK], zi = signal.lfilter(bb, aa, X[:, i0:i0 + BLOOM_BLOCK], axis=1, zi=zi)
+    gain = 1 / np.sqrt(max(2, nu))
+    L, R = np.zeros(N), np.zeros(N)
+    for u in range(nu):
+        y = Y[u] * gain * (1.15 if u == 0 else 1)
+        L += y * pans[u][0]; R += y * pans[u][1]
+    return [L * ENV, R * ENV]
+
+def bloom_saw(): return bloom("bloom-saw")
+def bloom_strings(): return bloom("bloom-strings")
+def bloom_organ(): return bloom("bloom-organ")
+def bloom_glass(): return bloom("bloom-glass")
+
+
 # ------------------------------------------------------------------ textures --
 def tex_note(kind, f, dur, vel):
     n = int(dur * SR); t = np.arange(n) / SR
@@ -294,6 +361,10 @@ HELD = [
     ("ambient", "amb-air",      "Breath",          "Filtered noise that follows the voices: airy, breathy.", amb_air),
     ("ambient", "amb-space",    "Deep space",      "Low drones with a slow shimmer an octave up.", amb_space),
     ("ambient", "amb-grains",   "Granular haze",   "Tiny grains of the chord scattered in space.", amb_grains),
+    ("pad",     "bloom-saw",     "Bloom saw",     "Two detuned saws per voice and a sub, a resonant filter: big, wide and bright.", bloom_saw),
+    ("pad",     "bloom-strings", "Bloom strings", "Soft triangle-and-saw strings that open slowly.", bloom_strings),
+    ("organ",   "bloom-organ",   "Bloom organ",   "A clean, pure organ: three sine stops.", bloom_organ),
+    ("dreamy",  "bloom-glass",   "Bloom glass",   "Glassy sines with a soft octave shimmer.", bloom_glass),
 ]
 TEXTURES = [
     ("tex-pluck",     "Reel pluck",     "Today's reel arpeggio: a soft plucked synth.", "pluck", 0),
