@@ -240,12 +240,21 @@ def amb_grains():
 # Neon haze and Velvet strings detune higher voices up to 35% wider and put a sine an octave under
 # the lowest voice. The filter opens with the chord's swell (lush_pad's curve).
 # The app plays the same thing (chordsthatmove_app public/audio/reel-engine.js, VOICED): keep in step.
-# (wave, gain, cents, frequency ratio)
+# (wave, gain, cents, frequency ratio); optional vib (cents, Hz) pitch vibrato, swell (seconds: each
+# chord swells in from 55%, like a bow), trem (depth, Hz) tremolo, opposite on left and right (rotary)
 VOICED = {
+    # big and bright: two saws, a resonant filter that opens on every chord
     "pad-neon":    dict(osc=[(saw, 0.38, -7, 1), (saw, 0.38, 7, 1)], spread=True, sub=0.28, base=700, span=3100, q=1.6),
-    "pad-velvet":  dict(osc=[(tri, 0.55, -5, 1), (saw, 0.25, 5, 1)], spread=True, sub=0.25, base=550, span=1850, q=1.1),
-    "org-halo":    dict(osc=[(sine, 0.58, 0, 1), (sine, 0.2, 0, 2), (sine, 0.08, 0, 3)], spread=False, sub=0.0, base=1400, span=2200, q=0.7),
-    "dream-prism": dict(osc=[(sine, 0.56, -2, 1), (tri, 0.24, 3, 2)], spread=False, sub=0.0, base=1800, span=2600, q=0.9),
+    # a dark, soft string section: wide saws, string vibrato, each chord bowed in
+    "pad-velvet":  dict(osc=[(saw, 0.4, -10, 1), (saw, 0.4, 10, 1), (tri, 0.25, 0, 0.5)], spread=True, sub=0.0,
+                        base=380, span=1300, q=0.8, vib=(7, 4.8), swell=0.7),
+    # a drawbar organ: six sine stops, open filter, rotary speaker
+    "org-halo":    dict(osc=[(sine, 0.5, 0, 1), (sine, 0.35, 0, 2), (sine, 0.22, 0, 3), (sine, 0.16, 0, 4),
+                             (sine, 0.09, 0, 6), (sine, 0.07, 0, 8)], spread=False, sub=0.0,
+                        base=4500, span=1500, q=0.7, trem=(0.22, 5.8)),
+    # glassy and high: mostly an octave and two octaves up, a slow shimmer
+    "dream-prism": dict(osc=[(sine, 0.22, 0, 1), (sine, 0.4, 4, 2), (sine, 0.32, -4, 4), (tri, 0.12, 0, 8)],
+                        spread=False, sub=0.0, base=5000, span=3000, q=0.9, trem=(0.3, 0.6)),
 }
 VOICED_BLOCK = 128   # the filter's cutoff is updated every 128 samples (the app does the same)
 
@@ -269,8 +278,9 @@ def voiced(cid):
     nu = SONG.nv - 1
     X = np.zeros((nu, N))
     pans = []
+    vib = b["vib"][0] / 100 * np.sin(2 * np.pi * b["vib"][1] * T) if "vib" in b else 0
     for u in range(nu):
-        m = midi_curve(u + 1)
+        m = midi_curve(u + 1) + vib
         P = 1 + (u / (nu - 1) if nu > 1 else 0) * 0.35 if b["spread"] else 1
         for wave, g, cents, mult in b["osc"]:
             X[u] += g * wave(phase(mult * hz(m + cents * P / 100)) + rng.random())
@@ -293,7 +303,9 @@ def voiced(cid):
     for u in range(nu):
         y = Y[u] * gain * (1.15 if u == 0 else 1)
         L += y * pans[u][0]; R += y * pans[u][1]
-    return [L * ENV, R * ENV]
+    e = (chord_env(b["swell"]) if "swell" in b else 1) * ENV
+    tr = b["trem"][0] * np.sin(2 * np.pi * b["trem"][1] * T) if "trem" in b else 0
+    return [L * e * (1 + tr), R * e * (1 - tr)]
 
 def pad_neon(): return voiced("pad-neon")
 def pad_velvet(): return voiced("pad-velvet")
