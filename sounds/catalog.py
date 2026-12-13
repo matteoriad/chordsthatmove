@@ -361,10 +361,10 @@ HELD = [
     ("ambient", "amb-air",      "Breath",          "Filtered noise that follows the voices: airy, breathy.", amb_air),
     ("ambient", "amb-space",    "Deep space",      "Low drones with a slow shimmer an octave up.", amb_space),
     ("ambient", "amb-grains",   "Granular haze",   "Tiny grains of the chord scattered in space.", amb_grains),
-    ("pad",     "bloom-saw",     "Bloom saw",     "Two detuned saws per voice and a sub, a resonant filter: big, wide and bright.", bloom_saw),
-    ("pad",     "bloom-strings", "Bloom strings", "Soft triangle-and-saw strings that open slowly.", bloom_strings),
-    ("organ",   "bloom-organ",   "Bloom organ",   "A clean, pure organ: three sine stops.", bloom_organ),
-    ("dreamy",  "bloom-glass",   "Bloom glass",   "Glassy sines with a soft octave shimmer.", bloom_glass),
+    ("pad",     "bloom-saw",     "Neon bloom",     "Two detuned saws per voice and a sub, a resonant filter: big, wide and bright.", bloom_saw),
+    ("pad",     "bloom-strings", "Velvet bloom",  "Soft triangle-and-saw strings that open slowly.", bloom_strings),
+    ("organ",   "bloom-organ",   "Halo organ",    "A clean, pure organ: three sine stops.", bloom_organ),
+    ("dreamy",  "bloom-glass",   "Prism",         "Glassy sines with a soft octave shimmer.", bloom_glass),
 ]
 TEXTURES = [
     ("tex-pluck",     "Reel pluck",     "Today's reel arpeggio: a soft plucked synth.", "pluck", 0),
