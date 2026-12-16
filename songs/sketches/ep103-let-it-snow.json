@@ -3,7 +3,7 @@
  "artist": "Frank Sinatra",
  "key": "D major",
  "bpm": 142,
- "episode": 101,
+ "episode": 103,
  "accent": "#FF7AA8",
  "handle": "@chordsthatmove",
  "unison": true,
@@ -24,15 +24,7 @@
    "roman": "I",
    "tag": "home",
    "bars": 1,
-   "text": "*D major*: cosy.",
-   "notes": [
-    "D3",
-    "A3",
-    "D4",
-    "F#4",
-    "A4",
-    "D5"
-   ]
+   "text": "*D major*: cosy."
   },
   {
    "name": "A7",
@@ -40,15 +32,7 @@
    "tag": "pull",
    "bars": 1,
    "text": "*A7*: a little swing.",
-   "notes": [
-    "A2",
-    "A3",
-    "C#4",
-    "G4",
-    "A4",
-    "E5"
-   ],
-   "focus": 3
+   "focus_note": "G"
   },
   {
    "name": "D",
@@ -56,15 +40,7 @@
    "tag": "home",
    "bars": 3,
    "text": "*D*: fire's warm.",
-   "notes": [
-    "D3",
-    "A3",
-    "D4",
-    "F#4",
-    "A4",
-    "D5"
-   ],
-   "focus": 3
+   "focus_note": "F#"
   },
   {
    "name": "G#dim",
@@ -72,15 +48,7 @@
    "tag": "passing",
    "bars": 1,
    "text": "G♯ dim: one sharp note *leans into A*",
-   "notes": [
-    "G#2",
-    "G#3",
-    "D4",
-    "G#4",
-    "B4",
-    "D5"
-   ],
-   "focus": 1
+   "focus_note": "G#"
   },
   {
    "name": "A",
@@ -88,30 +56,14 @@
    "tag": "arrive",
    "bars": 2,
    "text": "*A major*: landed, smiling.",
-   "notes": [
-    "A2",
-    "A3",
-    "E4",
-    "A4",
-    "C#5",
-    "E5"
-   ],
-   "focus": 1
+   "focus_note": "A"
   },
   {
    "name": "Em",
    "roman": "ii",
    "tag": "step",
    "bars": 1,
-   "text": "*E minor*.",
-   "notes": [
-    "E2",
-    "B3",
-    "E4",
-    "G4",
-    "B4",
-    "E5"
-   ]
+   "text": "*E minor*."
   },
   {
    "name": "B7",
@@ -119,30 +71,14 @@
    "tag": "pull",
    "bars": 1,
    "text": "*B7*: leaning to Em.",
-   "notes": [
-    "B2",
-    "B3",
-    "D#4",
-    "A4",
-    "B4",
-    "F#5"
-   ],
-   "focus": 2
+   "focus_note": "D#"
   },
   {
    "name": "Em",
    "roman": "ii",
    "tag": "step",
    "bars": 2,
-   "text": "*E minor* again.",
-   "notes": [
-    "E2",
-    "B3",
-    "E4",
-    "G4",
-    "B4",
-    "E5"
-   ]
+   "text": "*E minor* again."
   }
  ]
 }

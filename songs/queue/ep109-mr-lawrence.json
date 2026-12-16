@@ -3,7 +3,7 @@
  "artist": "Ryuichi Sakamoto",
  "key": "D♭ major",
  "bpm": 105,
- "episode": 104,
+ "episode": 109,
  "accent": "#FF7AA8",
  "handle": "@chordsthatmove",
  "unison": true,
@@ -19,7 +19,15 @@
    "roman": "IVmaj7",
    "tag": "float",
    "bars": 1,
-   "text": "*G♭maj7*: snow light, no ground."
+   "text": "*G♭maj7*: snow light, no ground.",
+   "notes": [
+    "Gb2",
+    "Bb3",
+    "Db4",
+    "Gb4",
+    "Db5",
+    "F5"
+   ]
   },
   {
    "name": "Ab7",
@@ -27,7 +35,15 @@
    "tag": "pull",
    "bars": 1,
    "text": "*A♭7*: everything says home next.",
-   "focus_note": "Gb"
+   "notes": [
+    "Ab2",
+    "Ab3",
+    "Eb4",
+    "Gb4",
+    "C5",
+    "Eb5"
+   ],
+   "focus": 3
   },
   {
    "name": "Bbm7",
@@ -35,7 +51,15 @@
    "tag": "deceptive",
    "bars": 1,
    "text": "A♭7 dodges home: *B♭ minor instead*",
-   "focus_note": "Bb"
+   "notes": [
+    "Bb2",
+    "Bb3",
+    "F4",
+    "Ab4",
+    "Db5",
+    "F5"
+   ],
+   "focus": 1
   },
   {
    "name": "Fm7",
@@ -43,14 +67,30 @@
    "tag": "drift",
    "bars": 1,
    "text": "*F minor*: still not home.",
-   "focus_note": "Ab"
+   "notes": [
+    "F2",
+    "C4",
+    "F4",
+    "Ab4",
+    "Eb5",
+    "F5"
+   ],
+   "focus": 3
   },
   {
    "name": "Gbmaj7",
    "roman": "IVmaj7",
    "tag": "float",
    "bars": 1,
-   "text": "*G♭maj7*: back where it started."
+   "text": "*G♭maj7*: back where it started.",
+   "notes": [
+    "Gb2",
+    "Db4",
+    "F4",
+    "Bb4",
+    "Db5",
+    "Gb5"
+   ]
   }
  ]
 }

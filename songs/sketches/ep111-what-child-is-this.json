@@ -1,0 +1,57 @@
+{
+ "title": "What Child Is This",
+ "artist": "Traditional",
+ "key": "A minor",
+ "bpm": 132,
+ "beats_per_bar": 6,
+ "episode": 111,
+ "accent": "#FF7AA8",
+ "handle": "@chordsthatmove",
+ "unison": true,
+ "hook": "A *400-year-old* chord loop",
+ "hook_focus": 3,
+ "cover_text": "*400 years*, same four chords",
+ "question": "Learned it as Greensleeves or as a carol? 👇",
+ "hashtag": "greensleeves",
+ "chords": [
+  {
+   "name": "C",
+   "roman": "III",
+   "tag": "bright",
+   "bars": 1,
+   "text": "*C major*: a bright start."
+  },
+  {
+   "name": "G",
+   "roman": "♭VII",
+   "tag": "step down",
+   "bars": 1,
+   "text": "*G*: one step down.",
+   "focus_note": "G"
+  },
+  {
+   "name": "Am",
+   "roman": "i",
+   "tag": "minor",
+   "bars": 1,
+   "text": "*A minor*: the shadow.",
+   "focus_note": "A"
+  },
+  {
+   "name": "E",
+   "roman": "V",
+   "tag": "raised 7th",
+   "bars": 1,
+   "text": "E climbs to *G♯*: one sharp note, 400 years of ache",
+   "focus_note": "G#"
+  },
+  {
+   "name": "Am",
+   "roman": "i",
+   "tag": "home",
+   "bars": 1,
+   "text": "*A minor*: home.",
+   "focus_note": "A"
+  }
+ ]
+}

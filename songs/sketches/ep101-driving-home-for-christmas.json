@@ -1,0 +1,56 @@
+{
+ "title": "Driving Home for Christmas",
+ "artist": "Chris Rea",
+ "key": "A major",
+ "bpm": 90,
+ "episode": 101,
+ "accent": "#FF7AA8",
+ "handle": "@chordsthatmove",
+ "unison": true,
+ "hook": "Every chord *a fifth closer to home*",
+ "hook_focus": 4,
+ "cover_text": "*A fifth closer* to home",
+ "question": "What's your driving-home-for-Christmas song? 👇",
+ "hashtag": "drivinghomeforchristmas",
+ "chords": [
+  {
+   "name": "C#m7",
+   "roman": "iii7",
+   "tag": "on the road",
+   "bars": 1,
+   "text": "*C♯m7*: night, the motorway."
+  },
+  {
+   "name": "F#m7",
+   "roman": "vi7",
+   "tag": "fifth down",
+   "bars": 1,
+   "text": "Down a fifth: *F♯m7*.",
+   "focus_note": "F#"
+  },
+  {
+   "name": "Bm7",
+   "roman": "ii7",
+   "tag": "fifth down",
+   "bars": 1,
+   "text": "Down a fifth: *Bm7*.",
+   "focus_note": "D"
+  },
+  {
+   "name": "Esus4",
+   "roman": "Vsus4",
+   "tag": "last mile",
+   "bars": 1,
+   "text": "*E sus4*: the last mile, held.",
+   "focus_note": "E"
+  },
+  {
+   "name": "A",
+   "roman": "I",
+   "tag": "home",
+   "bars": 1,
+   "text": "B lifts to *C♯*: the porch light's on",
+   "focus_note": "C#"
+  }
+ ]
+}

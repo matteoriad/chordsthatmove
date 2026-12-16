@@ -3,7 +3,7 @@
  "artist": "Bobby Helms",
  "key": "D major",
  "bpm": 120,
- "episode": 106,
+ "episode": 105,
  "accent": "#FF7AA8",
  "handle": "@chordsthatmove",
  "unison": true,
@@ -25,15 +25,7 @@
    "roman": "IV",
    "tag": "lift",
    "bars": 1,
-   "text": "*G major*: bright time.",
-   "notes": [
-    "G2",
-    "G3",
-    "B3",
-    "D4",
-    "G4",
-    "D5"
-   ]
+   "text": "*G major*: bright time."
   },
   {
    "name": "Gm",
@@ -41,15 +33,7 @@
    "tag": "borrowed",
    "bars": 1,
    "text": "B falls to *B♭*: a wink of sadness",
-   "notes": [
-    "G2",
-    "G3",
-    "Bb3",
-    "D4",
-    "G4",
-    "D5"
-   ],
-   "focus": 2
+   "focus_note": "Bb"
   },
   {
    "name": "D",
@@ -57,15 +41,7 @@
    "tag": "home",
    "bars": 1,
    "text": "B♭ slides to A: *home*.",
-   "notes": [
-    "D3",
-    "A3",
-    "D4",
-    "F#4",
-    "A4",
-    "D5"
-   ],
-   "focus": 1
+   "focus_note": "A"
   },
   {
    "name": "D7",
@@ -73,15 +49,7 @@
    "tag": "pull",
    "bars": 1,
    "text": "*D7*: a bluesy C pulls on.",
-   "notes": [
-    "D3",
-    "A3",
-    "C4",
-    "F#4",
-    "A4",
-    "D5"
-   ],
-   "focus": 2
+   "focus_note": "C"
   },
   {
    "name": "E7",
@@ -89,45 +57,21 @@
    "tag": "push",
    "bars": 2,
    "text": "*E7*: G♯ pushes to A.",
-   "notes": [
-    "E2",
-    "G#3",
-    "B3",
-    "E4",
-    "B4",
-    "D5"
-   ],
-   "focus": 1
+   "focus_note": "G#"
   },
   {
    "name": "A",
    "roman": "V",
    "tag": "pull",
    "bars": 1,
-   "text": "*A*: ready to rock.",
-   "notes": [
-    "A2",
-    "A3",
-    "C#4",
-    "E4",
-    "A4",
-    "E5"
-   ]
+   "text": "*A*: ready to rock."
   },
   {
    "name": "A7",
    "roman": "V7",
    "tag": "pull",
    "bars": 1,
-   "text": "*A7*: back to the verse.",
-   "notes": [
-    "A2",
-    "A3",
-    "C#4",
-    "E4",
-    "G4",
-    "E5"
-   ]
+   "text": "*A7*: back to the verse."
   }
  ]
 }

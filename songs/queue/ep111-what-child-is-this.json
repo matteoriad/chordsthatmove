@@ -1,0 +1,97 @@
+{
+ "title": "What Child Is This",
+ "artist": "Traditional",
+ "key": "A minor",
+ "bpm": 132,
+ "beats_per_bar": 6,
+ "episode": 111,
+ "accent": "#FF7AA8",
+ "handle": "@chordsthatmove",
+ "unison": true,
+ "hook": "A *400-year-old* chord loop",
+ "hook_focus": 3,
+ "cover_text": "*400 years*, same four chords",
+ "question": "Learned it as Greensleeves or as a carol? 👇",
+ "hashtag": "greensleeves",
+ "chords": [
+  {
+   "name": "C",
+   "roman": "III",
+   "tag": "bright",
+   "bars": 1,
+   "text": "*C major*: a bright start.",
+   "notes": [
+    "C3",
+    "G3",
+    "C4",
+    "E4",
+    "G4",
+    "C5"
+   ]
+  },
+  {
+   "name": "G",
+   "roman": "♭VII",
+   "tag": "step down",
+   "bars": 1,
+   "text": "*G*: one step down.",
+   "notes": [
+    "G2",
+    "G3",
+    "B3",
+    "D4",
+    "G4",
+    "D5"
+   ],
+   "focus": 1
+  },
+  {
+   "name": "Am",
+   "roman": "i",
+   "tag": "minor",
+   "bars": 1,
+   "text": "*A minor*: the shadow.",
+   "notes": [
+    "A2",
+    "A3",
+    "C4",
+    "E4",
+    "A4",
+    "E5"
+   ],
+   "focus": 1
+  },
+  {
+   "name": "E",
+   "roman": "V",
+   "tag": "raised 7th",
+   "bars": 1,
+   "text": "E climbs to *G♯*: one sharp note, 400 years of ache",
+   "notes": [
+    "E2",
+    "B3",
+    "E4",
+    "G#4",
+    "B4",
+    "E5"
+   ],
+   "focus": 3
+  },
+  {
+   "name": "Am",
+   "roman": "i",
+   "tag": "home",
+   "bars": 1,
+   "text": "*A minor*: home.",
+   "notes": [
+    "A2",
+    "A3",
+    "E4",
+    "A4",
+    "C5",
+    "E5"
+   ],
+   "focus": 1
+  }
+ ]
+}

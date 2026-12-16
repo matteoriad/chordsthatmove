@@ -1,0 +1,96 @@
+{
+ "title": "Driving Home for Christmas",
+ "artist": "Chris Rea",
+ "key": "A major",
+ "bpm": 90,
+ "episode": 101,
+ "accent": "#FF7AA8",
+ "handle": "@chordsthatmove",
+ "unison": true,
+ "hook": "Every chord *a fifth closer to home*",
+ "hook_focus": 4,
+ "cover_text": "*A fifth closer* to home",
+ "question": "What's your driving-home-for-Christmas song? 👇",
+ "hashtag": "drivinghomeforchristmas",
+ "chords": [
+  {
+   "name": "C#m7",
+   "roman": "iii7",
+   "tag": "on the road",
+   "bars": 1,
+   "text": "*C♯m7*: night, the motorway.",
+   "notes": [
+    "C#3",
+    "G#3",
+    "B3",
+    "E4",
+    "G#4",
+    "C#5"
+   ]
+  },
+  {
+   "name": "F#m7",
+   "roman": "vi7",
+   "tag": "fifth down",
+   "bars": 1,
+   "text": "Down a fifth: *F♯m7*.",
+   "notes": [
+    "F#2",
+    "A3",
+    "C#4",
+    "E4",
+    "F#4",
+    "C#5"
+   ],
+   "focus": 4
+  },
+  {
+   "name": "Bm7",
+   "roman": "ii7",
+   "tag": "fifth down",
+   "bars": 1,
+   "text": "Down a fifth: *Bm7*.",
+   "notes": [
+    "B2",
+    "A3",
+    "B3",
+    "D4",
+    "F#4",
+    "B4"
+   ],
+   "focus": 3
+  },
+  {
+   "name": "Esus4",
+   "roman": "Vsus4",
+   "tag": "last mile",
+   "bars": 1,
+   "text": "*E sus4*: the last mile, held.",
+   "notes": [
+    "E2",
+    "A3",
+    "B3",
+    "E4",
+    "B4",
+    "E5"
+   ],
+   "focus": 3
+  },
+  {
+   "name": "A",
+   "roman": "I",
+   "tag": "home",
+   "bars": 1,
+   "text": "B lifts to *C♯*: the porch light's on",
+   "notes": [
+    "A2",
+    "A3",
+    "C#4",
+    "E4",
+    "A4",
+    "E5"
+   ],
+   "focus": 2
+  }
+ ]
+}

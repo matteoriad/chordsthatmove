@@ -3,7 +3,7 @@
  "artist": "Frank Sinatra",
  "key": "D major",
  "bpm": 142,
- "episode": 101,
+ "episode": 103,
  "accent": "#FF7AA8",
  "handle": "@chordsthatmove",
  "unison": true,
@@ -24,7 +24,15 @@
    "roman": "I",
    "tag": "home",
    "bars": 1,
-   "text": "*D major*: cosy."
+   "text": "*D major*: cosy.",
+   "notes": [
+    "D3",
+    "A3",
+    "D4",
+    "F#4",
+    "A4",
+    "D5"
+   ]
   },
   {
    "name": "A7",
@@ -32,7 +40,15 @@
    "tag": "pull",
    "bars": 1,
    "text": "*A7*: a little swing.",
-   "focus_note": "G"
+   "notes": [
+    "A2",
+    "A3",
+    "C#4",
+    "G4",
+    "A4",
+    "E5"
+   ],
+   "focus": 3
   },
   {
    "name": "D",
@@ -40,7 +56,15 @@
    "tag": "home",
    "bars": 3,
    "text": "*D*: fire's warm.",
-   "focus_note": "F#"
+   "notes": [
+    "D3",
+    "A3",
+    "D4",
+    "F#4",
+    "A4",
+    "D5"
+   ],
+   "focus": 3
   },
   {
    "name": "G#dim",
@@ -48,7 +72,15 @@
    "tag": "passing",
    "bars": 1,
    "text": "G♯ dim: one sharp note *leans into A*",
-   "focus_note": "G#"
+   "notes": [
+    "G#2",
+    "G#3",
+    "D4",
+    "G#4",
+    "B4",
+    "D5"
+   ],
+   "focus": 1
   },
   {
    "name": "A",
@@ -56,14 +88,30 @@
    "tag": "arrive",
    "bars": 2,
    "text": "*A major*: landed, smiling.",
-   "focus_note": "A"
+   "notes": [
+    "A2",
+    "A3",
+    "E4",
+    "A4",
+    "C#5",
+    "E5"
+   ],
+   "focus": 1
   },
   {
    "name": "Em",
    "roman": "ii",
    "tag": "step",
    "bars": 1,
-   "text": "*E minor*."
+   "text": "*E minor*.",
+   "notes": [
+    "E2",
+    "B3",
+    "E4",
+    "G4",
+    "B4",
+    "E5"
+   ]
   },
   {
    "name": "B7",
@@ -71,14 +119,30 @@
    "tag": "pull",
    "bars": 1,
    "text": "*B7*: leaning to Em.",
-   "focus_note": "D#"
+   "notes": [
+    "B2",
+    "B3",
+    "D#4",
+    "A4",
+    "B4",
+    "F#5"
+   ],
+   "focus": 2
   },
   {
    "name": "Em",
    "roman": "ii",
    "tag": "step",
    "bars": 2,
-   "text": "*E minor* again."
+   "text": "*E minor* again.",
+   "notes": [
+    "E2",
+    "B3",
+    "E4",
+    "G4",
+    "B4",
+    "E5"
+   ]
   }
  ]
 }
