@@ -2124,6 +2124,18 @@
   "via": "chrome",
   "ig_shortcode": "DhCpaqdBvj3",
   "permalink": "https://www.instagram.com/reel/DhCpaqdBvj3/",
-  "posted_at": "2026-12-17T07:31:16+00:00"
+  "posted_at": "2026-12-17T07:31:16+00:00",
+  "tiktok": {
+   "publish_id": "7720172549857955094",
+   "url": "https://www.tiktok.com/@chordsthatmove/video/7720172549857955094",
+   "via": "chrome",
+   "posted_at": "2026-12-17"
+  },
+  "youtube": {
+   "id": "_C1MFvXIHUo",
+   "url": "https://youtube.com/shorts/_C1MFvXIHUo",
+   "via": "chrome",
+   "posted_at": "2026-12-17"
+  }
  }
 ]
