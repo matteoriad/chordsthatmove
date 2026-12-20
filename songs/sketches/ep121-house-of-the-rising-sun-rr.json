@@ -1,0 +1,89 @@
+{
+ "title": "House of the Rising Sun",
+ "artist": "The Animals",
+ "key": "A minor",
+ "bpm": 117,
+ "episode": 121,
+ "accent": "#FF7AA8",
+ "handle": "@chordsthatmove",
+ "unison": true,
+ "guess": true,
+ "platforms": [
+  "tiktok",
+  "youtube"
+ ],
+ "hook": "One *sharp note*, then it sinks",
+ "hook_focus": 2,
+ "cover_text": "*F♯*, then F: hope sinks",
+ "question": "Got it within 3 chords? Be honest 👇",
+ "cut": [
+  0,
+  1,
+  2,
+  3,
+  6
+ ],
+ "chords": [
+  {
+   "name": "Am",
+   "roman": "i",
+   "tag": "home",
+   "bars": 1,
+   "text": "*A minor*: a dark story begins."
+  },
+  {
+   "name": "C",
+   "roman": "III",
+   "tag": "relative major",
+   "bars": 1,
+   "text": "*C major*: a little light.",
+   "focus_note": "C"
+  },
+  {
+   "name": "D",
+   "roman": "IV",
+   "tag": "dorian",
+   "bars": 1,
+   "text": "*F♯* sneaks in: hope flickers",
+   "focus_note": "F#"
+  },
+  {
+   "name": "F",
+   "roman": "VI",
+   "tag": "sinking",
+   "bars": 1,
+   "text": "*F♯ falls to F*. Hope sinks.",
+   "focus_note": "F"
+  },
+  {
+   "name": "Am",
+   "roman": "i",
+   "tag": "home",
+   "bars": 1,
+   "text": "Back to A minor, *heavier now*."
+  },
+  {
+   "name": "C",
+   "roman": "III",
+   "tag": "relative major",
+   "bars": 1,
+   "text": "*C* again. Same small light…"
+  },
+  {
+   "name": "E",
+   "roman": "V",
+   "tag": "harmonic minor",
+   "bars": 2,
+   "text": "*E major*: no escape.",
+   "focus_note": "G#"
+  },
+  {
+   "name": "Am",
+   "roman": "i",
+   "tag": "home",
+   "bars": 1,
+   "text": "Back where it began.",
+   "ending": true
+  }
+ ]
+}

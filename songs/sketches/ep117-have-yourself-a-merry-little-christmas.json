@@ -1,0 +1,49 @@
+{
+ "title": "Have Yourself a Merry Little Christmas",
+ "artist": "Judy Garland",
+ "key": "C major",
+ "bpm": 72,
+ "episode": 117,
+ "accent": "#FF7AA8",
+ "handle": "@chordsthatmove",
+ "unison": true,
+ "hook": "December, but *one chord sadder*",
+ "hook_focus": 1,
+ "cover_text": "*One sad chord* in December",
+ "question": "Did you get it before the reveal? Be honest 👇",
+ "hashtag": "haveyourselfamerrylittlechristmas",
+ "chords": [
+  {
+   "name": "C",
+   "roman": "I",
+   "tag": "home",
+   "bars": 0.5,
+   "text": "*C major*: warm and bright."
+  },
+  {
+   "name": "Am7",
+   "roman": "vi7",
+   "tag": "sad twin",
+   "bars": 0.5,
+   "text": "G climbs one step: *the smile wavers*",
+   "focus_note": "A"
+  },
+  {
+   "name": "Dm7",
+   "roman": "ii7",
+   "tag": "turnaround",
+   "bars": 0.5,
+   "text": "*D minor*: still wistful.",
+   "focus_note": "F"
+  },
+  {
+   "name": "G7",
+   "roman": "V7",
+   "tag": "pull",
+   "bars": 0.5,
+   "text": "*G7* pulls home. Round again.",
+   "focus_note": "B"
+  }
+ ],
+ "guess": true
+}

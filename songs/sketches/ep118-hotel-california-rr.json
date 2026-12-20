@@ -1,0 +1,86 @@
+{
+ "title": "Hotel California",
+ "artist": "Eagles",
+ "key": "B minor",
+ "bpm": 74,
+ "episode": 118,
+ "accent": "#FF7AA8",
+ "handle": "@chordsthatmove",
+ "unison": true,
+ "platforms": [
+  "tiktok",
+  "youtube"
+ ],
+ "hook": "Same drop, *one step lower*",
+ "hook_focus": 3,
+ "cover_text": "One move, *one step lower*",
+ "question": "Hardest to learn: the intro or the solo? 👇",
+ "cut": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "chords": [
+  {
+   "name": "Bm",
+   "roman": "i",
+   "tag": "home",
+   "bars": 1,
+   "text": "*B minor*: dark and hazy."
+  },
+  {
+   "name": "F#",
+   "roman": "V",
+   "tag": "drop",
+   "bars": 1,
+   "text": "B falls to *F♯*.",
+   "focus_note": "A#"
+  },
+  {
+   "name": "A",
+   "roman": "VII",
+   "tag": "step down",
+   "bars": 1,
+   "text": "One step lower: *A*.",
+   "focus_note": "A"
+  },
+  {
+   "name": "E",
+   "roman": "IV",
+   "tag": "same drop",
+   "bars": 1,
+   "text": "A falls to E: *the same drop*, a step lower",
+   "focus_note": "G#"
+  },
+  {
+   "name": "G",
+   "roman": "VI",
+   "tag": "step down",
+   "bars": 1,
+   "text": "Another step down: *G*."
+  },
+  {
+   "name": "D",
+   "roman": "III",
+   "tag": "same drop",
+   "bars": 1,
+   "text": "G falls to *D*. Again."
+  },
+  {
+   "name": "Em",
+   "roman": "iv",
+   "tag": "minor iv",
+   "bars": 1,
+   "text": "*E minor* takes the light."
+  },
+  {
+   "name": "F#",
+   "roman": "V",
+   "tag": "pull",
+   "bars": 1,
+   "text": "*F♯* pulls you back in.",
+   "focus_note": "A#"
+  }
+ ]
+}

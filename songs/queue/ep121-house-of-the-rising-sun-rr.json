@@ -1,0 +1,153 @@
+{
+ "title": "House of the Rising Sun",
+ "artist": "The Animals",
+ "key": "A minor",
+ "bpm": 117,
+ "episode": 121,
+ "accent": "#FF7AA8",
+ "handle": "@chordsthatmove",
+ "unison": true,
+ "guess": true,
+ "platforms": [
+  "tiktok",
+  "youtube"
+ ],
+ "hook": "One *sharp note*, then it sinks",
+ "hook_focus": 2,
+ "cover_text": "*F♯*, then F: hope sinks",
+ "question": "Got it within 3 chords? Be honest 👇",
+ "cut": [
+  0,
+  1,
+  2,
+  3,
+  6
+ ],
+ "chords": [
+  {
+   "name": "Am",
+   "roman": "i",
+   "tag": "home",
+   "bars": 1,
+   "text": "*A minor*: a dark story begins.",
+   "notes": [
+    "A2",
+    "A3",
+    "C4",
+    "E4",
+    "A4",
+    "E5"
+   ]
+  },
+  {
+   "name": "C",
+   "roman": "III",
+   "tag": "relative major",
+   "bars": 1,
+   "text": "*C major*: a little light.",
+   "notes": [
+    "C3",
+    "G3",
+    "C4",
+    "E4",
+    "G4",
+    "C5"
+   ],
+   "focus": 2
+  },
+  {
+   "name": "D",
+   "roman": "IV",
+   "tag": "dorian",
+   "bars": 1,
+   "text": "*F♯* sneaks in: hope flickers",
+   "notes": [
+    "D3",
+    "A3",
+    "D4",
+    "F#4",
+    "A4",
+    "D5"
+   ],
+   "focus": 3
+  },
+  {
+   "name": "F",
+   "roman": "VI",
+   "tag": "sinking",
+   "bars": 1,
+   "text": "*F♯ falls to F*. Hope sinks.",
+   "notes": [
+    "F2",
+    "C4",
+    "F4",
+    "A4",
+    "C5",
+    "F5"
+   ],
+   "focus": 2
+  },
+  {
+   "name": "Am",
+   "roman": "i",
+   "tag": "home",
+   "bars": 1,
+   "text": "Back to A minor, *heavier now*.",
+   "notes": [
+    "A2",
+    "A3",
+    "E4",
+    "A4",
+    "C5",
+    "E5"
+   ]
+  },
+  {
+   "name": "C",
+   "roman": "III",
+   "tag": "relative major",
+   "bars": 1,
+   "text": "*C* again. Same small light…",
+   "notes": [
+    "C3",
+    "C4",
+    "E4",
+    "G4",
+    "C5",
+    "G5"
+   ]
+  },
+  {
+   "name": "E",
+   "roman": "V",
+   "tag": "harmonic minor",
+   "bars": 2,
+   "text": "*E major*: no escape.",
+   "notes": [
+    "E2",
+    "B3",
+    "E4",
+    "G#4",
+    "B4",
+    "E5"
+   ],
+   "focus": 3
+  },
+  {
+   "name": "Am",
+   "roman": "i",
+   "tag": "home",
+   "bars": 1,
+   "text": "Back where it began.",
+   "ending": true,
+   "notes": [
+    "A2",
+    "A3",
+    "E4",
+    "A4",
+    "C5",
+    "E5"
+   ]
+  }
+ ]
+}

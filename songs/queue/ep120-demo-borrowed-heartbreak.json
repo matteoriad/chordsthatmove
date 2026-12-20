@@ -1,0 +1,48 @@
+{
+ "episode": 120,
+ "artist": "chords that move",
+ "accent": "#FF7AA8",
+ "handle": "@chordsthatmove",
+ "unison": true,
+ "title": "Borrowed heartbreak",
+ "key": "C major",
+ "bpm": 76,
+ "hook": "Chord four is *borrowed*. Hear it ache.",
+ "question": "Which song does that last chord remind you of? 👇",
+ "chords": [
+  {
+   "name": "C",
+   "roman": "I",
+   "bars": 1
+  },
+  {
+   "name": "Am",
+   "roman": "vi",
+   "bars": 1
+  },
+  {
+   "name": "F",
+   "roman": "IV",
+   "bars": 1
+  },
+  {
+   "name": "Fm",
+   "roman": "iv",
+   "bars": 1
+  }
+ ],
+ "demo": {
+  "key": "C-major",
+  "sound": "dream-pad",
+  "theme": "riso",
+  "drums": "mellow",
+  "texture": {
+   "pattern": "sparkle",
+   "sound": "sample:tex-softkeys"
+  },
+  "order": [
+   "texture",
+   "drums"
+  ]
+ }
+}

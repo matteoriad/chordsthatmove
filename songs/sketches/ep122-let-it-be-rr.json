@@ -1,0 +1,88 @@
+{
+ "title": "Let It Be",
+ "artist": "The Beatles",
+ "key": "C major",
+ "bpm": 72,
+ "episode": 122,
+ "accent": "#FF7AA8",
+ "handle": "@chordsthatmove",
+ "unison": true,
+ "platforms": [
+  "tiktok",
+  "youtube"
+ ],
+ "hook": "Four chords that *end in an amen*",
+ "hook_focus": 7,
+ "cover_text": "A pop song that ends *in church*",
+ "question": "Piano or guitar: how did you learn this one? 👇",
+ "cut": [
+  4,
+  5,
+  6,
+  7
+ ],
+ "chords": [
+  {
+   "name": "C",
+   "roman": "I",
+   "tag": "home",
+   "bars": 0.5,
+   "text": "*C major*: home."
+  },
+  {
+   "name": "G",
+   "roman": "V",
+   "tag": "tension",
+   "bars": 0.5,
+   "text": "*G*: the leading tone aches.",
+   "focus_note": "B"
+  },
+  {
+   "name": "Am",
+   "roman": "vi",
+   "tag": "relative minor",
+   "bars": 0.5,
+   "text": "*A minor*: the sad twin.",
+   "focus_note": "A"
+  },
+  {
+   "name": "F",
+   "roman": "IV",
+   "tag": "warmth",
+   "bars": 0.5,
+   "text": "*F*: the soft landing.",
+   "focus_note": "F"
+  },
+  {
+   "name": "C",
+   "roman": "I",
+   "tag": "home",
+   "bars": 0.5,
+   "text": "*C major*: home again."
+  },
+  {
+   "name": "G",
+   "roman": "V",
+   "tag": "tension",
+   "bars": 0.5,
+   "text": "*G* wants to resolve…",
+   "focus_note": "B"
+  },
+  {
+   "name": "F",
+   "roman": "IV",
+   "tag": "plagal",
+   "bars": 0.5,
+   "text": "…but steps aside to *F*.",
+   "focus_note": "F"
+  },
+  {
+   "name": "C",
+   "roman": "I",
+   "tag": "amen",
+   "bars": 0.5,
+   "text": "F sinks to *E*: a church amen",
+   "focus_note": "E"
+  }
+ ]
+}

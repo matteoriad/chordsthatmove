@@ -1,0 +1,48 @@
+{
+ "title": "Bitter Sweet Symphony",
+ "artist": "The Verve",
+ "key": "E major",
+ "bpm": 86,
+ "episode": 119,
+ "accent": "#FF7AA8",
+ "handle": "@chordsthatmove",
+ "unison": true,
+ "guess": true,
+ "hook": "One *minor chord* where a major belongs",
+ "hook_focus": 1,
+ "cover_text": "A *minor five*. No way home.",
+ "question": "Which chord gave it away for you? 👇",
+ "chords": [
+  {
+   "name": "E",
+   "roman": "I",
+   "tag": "home",
+   "bars": 1,
+   "text": "*E major*: strings, all sunshine."
+  },
+  {
+   "name": "Bm7",
+   "roman": "v7",
+   "tag": "mixolydian",
+   "bars": 1,
+   "text": "*D natural*: a minor v, no pull home",
+   "focus_note": "D"
+  },
+  {
+   "name": "Dsus2",
+   "roman": "♭VIIsus2",
+   "tag": "drift",
+   "bars": 1,
+   "text": "*D sus2*: drifting, never landing.",
+   "focus_note": "E"
+  },
+  {
+   "name": "A",
+   "roman": "IV",
+   "tag": "loop",
+   "bars": 1,
+   "text": "*A major*, and around again.",
+   "focus_note": "C#"
+  }
+ ]
+}
