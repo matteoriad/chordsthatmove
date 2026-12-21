@@ -335,19 +335,6 @@ def keyframes(k):
     return kf
 
 
-def beat_pulse(k, t):
-    """After the drums drop, the camera pumps on every beat (harder on 1 and 3), so you feel the groove."""
-    drums = [e["t"] for e in k["events"] if e["name"] == "drums"]
-    if not drums or t < drums[0] or "play" not in k or t > k["end_card"]: return 1.0
-    beat = k["beat"]
-    bar1 = k["play"] + 4 * beat          # beat grid of the playback (after the one-note intro)
-    n = math.floor((t - bar1) / beat)
-    tb = bar1 + n * beat
-    if tb < drums[0] - 0.05: return 1.0
-    amp = 0.045 if n % 2 == 0 else 0.022
-    return 1 + amp * math.exp(-(t - tb) / 0.11)
-
-
 def camera_at(kf, t):
     for (a, *va), (b, *vb) in zip(kf, kf[1:]):
         if t <= b:
@@ -423,6 +410,21 @@ def wrap(d, s, f, width):
     return lines + [cur]
 
 
+def click_track(k, path, gain=0.17):
+    """A soft mouse click on every click (Matteo, 2026-12-21: click sounds instead of a shaking picture)."""
+    from scipy import signal
+    from scipy.io import wavfile
+    sr = 48000; y = np.zeros(int((k["length"] + 1) * sr)); t = np.arange(int(0.12 * sr)) / sr
+    lp = signal.butter(2, 5200, "low", fs=sr, output="sos")
+    for j, e in enumerate(k["events"]):
+        rnd = np.random.default_rng(j).standard_normal(len(t)); c = np.zeros(len(t))
+        for at, g in ((0, 1.0), (0.062, 0.55)):   # press, release
+            u = np.maximum(0, t - at)
+            c += (t >= at) * g * (0.7 * rnd * np.exp(-u / 0.0011) + 0.6 * np.sin(2 * np.pi * 1150 * u) * np.exp(-u / 0.0035))
+        c = signal.sosfilt(lp, c); i = int(e["t"] * sr); y[i:i + len(c)] += gain * c / np.abs(c).max()
+    wavfile.write(path, sr, y.astype(np.float32)); return path
+
+
 def compose(webm, k, spec, out, audio=None, audio_shift=0.0):
     d = spec["demo"]
     probe = json.loads(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
@@ -434,9 +436,12 @@ def compose(webm, k, spec, out, audio=None, audio_shift=0.0):
     dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", webm, "-vf", f"fps={FPS}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
                            stdout=subprocess.PIPE)
     fade = max(0, total - 1.4)
+    clicks = click_track(k, webm + ".clicks.wav")
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
                             "-i", "-", *(["-ss", f"{audio_shift:.3f}"] if audio_shift > 0 else ["-itsoffset", f"{-audio_shift:.3f}"]),
-                            "-i", audio or webm, "-map", "0:v", "-map", "1:a?", "-af", f"loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=out:st={fade:.2f}:d=1.3",
+                            "-i", audio or webm, "-i", clicks, "-filter_complex",
+                            f"[1:a]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,afade=t=out:st={fade:.2f}:d=1.3[m];[m][2:a]amix=inputs=2:normalize=0:duration=longest[a]",
+                            "-map", "0:v", "-map", "[a]",
                             "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p",
                             "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.2f}", "-movflags", "+faststart", out],
                            stdin=subprocess.PIPE)
@@ -494,17 +499,6 @@ def compose(webm, k, spec, out, audio=None, audio_shift=0.0):
             a = 1 - math.exp(-9 / FPS)   # quick but smooth camera
             cam = [c + (v - c) * a for c, v in zip(cam, (z, fx, fy))]
         z, fx, fy = cam
-        shake = (0.0, 0.0)
-        for e in ev:   # the drop: a hard punch-in with a little shake
-            dt = t - e["t"]
-            if e["name"] == "drums" and 0 <= dt < 0.45:
-                z *= 1 + 0.16 * math.sin(math.pi * dt / 0.45) * (1 - dt / 0.45)
-                amp = 9 * (1 - dt / 0.45)
-                shake = (amp * math.sin(dt * 90), amp * math.cos(dt * 70))
-            if e["name"] == "texture" and 0 <= dt < 0.4:
-                z *= 1 + 0.06 * math.sin(math.pi * dt / 0.4)
-        z *= beat_pulse(k, t)
-        fx += shake[0] / z; fy += shake[1] / z
         rw = VW / z; rh = rw * wh / ww
         rh = min(rh, VH); rw = rh * ww / wh
         fx = min(max(fx, rw / 2), VW - rw / 2); fy = min(max(fy, rh / 2), VH - rh / 2)
@@ -529,12 +523,6 @@ def compose(webm, k, spec, out, audio=None, audio_shift=0.0):
         s = max(26, min(54, int(22 * m)))
         if any(e["t"] - 0.06 <= t < e["t"] + 0.12 for e in ev): s = int(s * 0.85)
         win.alpha_composite(cur.resize((s, s), Image.LANCZOS), (int(px - 2), int(py - 2))) if -60 < px < ww and -60 < py < wh else None
-        for e in ev:   # a flash on each drop
-            dt = t - e["t"]
-            if e["name"] in ("drums", "texture") and 0 <= dt < 0.22:
-                col = (255, 255, 255) if e["name"] == "drums" else PINK
-                fl = Image.new("RGBA", win.size, col + (int((110 if e["name"] == "drums" else 70) * (1 - dt / 0.22)),))
-                win = Image.alpha_composite(win, fl)
         frame = bg.copy()
         frame.paste(win, (wx, wy), mask)
         dr = ImageDraw.Draw(frame)

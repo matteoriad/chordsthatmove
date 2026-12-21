@@ -200,6 +200,16 @@ for a dev server of the app).
 It finds the studio's controls by their labels (`JS_FIND`), so when the studio's chord row, popover or
 transport changes, render one demo to check. That broke it from 2026-12-09 to 2026-12-21.
 
+Since 2026-12-21 the picture never shakes, pumps or flashes (Matteo); every click has a soft click sound.
+
+## Tool ads (adreel.py, since 2026-12-21)
+Hand-made ads for the jam tool, one per use case, scripts in `ads/scripts.py` (hook, clicks, camera, text).
+`adreel.py` films the studio frame by frame on a stepped clock, so they can't stutter, and records the sound in
+a second, real-time pass. Not part of the automatic posting. Needs `pip install opencv-python-headless` too.
+`python3 adreel.py 1-songwriter OUTDIR --site http://localhost:3222` (or `all`; `--stills 0,2,5` for a quick
+look, `--recut` to redo only text, camera and mix from the last recording). Use a production build of the app
+(`npm start`): a dev server is too slow for the sound pass.
+
 ## Daily audience story (since 2026-12-03)
 One Instagram story a day asks the audience one question, to learn who follows the page (guitar or keys,
 beginner or advanced, what they want to learn, which reels they like). `stories/questions.json` holds the
