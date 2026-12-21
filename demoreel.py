@@ -7,8 +7,9 @@ the progression (clicking the chords one by one), zoom in on Play, zoom out to t
 and after a few seconds add drums and/or a texture.
 
 How it works (no person needed, runs on the GitHub runner):
-1. record(): headless Chrome (Playwright) opens the studio with the jam's first chord, then clicks
-   the rest of the chords in "Next chord", Play, Drums, Texture with real mouse events. The tab
+1. record(): headless Chrome (Playwright) opens the studio with the jam's first chord, then adds the
+   rest with the "+" at the end of the chord row (+, the chord's chip, Add; a chord without a chip is
+   typed), then clicks Play, Drums, Texture, all with real mouse events. The tab
    records itself (getDisplayMedia + --auto-accept-this-tab-capture), sound included. Every click
    is logged with its time and the button's position.
 2. compose(): reads the recording frame by frame and draws the reel in Python (PIL): camera
@@ -37,7 +38,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 ROOT = os.path.dirname(os.path.abspath(__file__))
 FONTS = os.path.join(ROOT, "fonts")
 SITE = os.environ.get("DEMO_SITE", "https://chordsthatmove.com")
-VW, VH = 900, 1320            # browser viewport (CSS px): the whole studio fits, with room below "Next chord" for the close-ups
+VW, VH = 900, 1320            # browser viewport (CSS px): the whole studio fits, with room for the close-ups
 DSF = float(os.environ.get("DEMO_DSF", "1.5"))   # device scale factor of the picture pass (2 dropped to ~6-16 fps)
 W, H, FPS = 1080, 1920, 30
 WIN = (40, 470, 1000, 1300)   # where the browser sits in the reel: x, y, w, h
@@ -116,14 +117,21 @@ JS_SETSEL = """([name, v]) => {
 JS_RECT = """(sel) => { const e = (window.__find || (() => null))(sel); if (!e) return null;
   const r = e.getBoundingClientRect(); return {x: r.x, y: r.y, w: r.width, h: r.height}; }"""
 
+# a long title doesn't fit its box at this width: shrink it instead of cutting it off
+JS_FIT_TITLE = """() => { const e = document.getElementById('jam-title'); if (!e) return;
+  for (let s = parseFloat(getComputedStyle(e).fontSize); e.scrollWidth > e.clientWidth && s > 24; s -= 1) e.style.fontSize = s + 'px'; }"""
+
 JS_FIND = """() => { window.__find = (sel) => {
   const vis = [...document.querySelectorAll('button')].filter(b => b.offsetParent !== null);
   const lab = b => (b.getAttribute('aria-label') || b.textContent || '').trim();
-  if (sel.startsWith('add:')) {
-    const name = sel.slice(4);
-    const pal = document.querySelector('section[aria-labelledby="palette-heading"]') || document;
-    return vis.find(b => lab(b).startsWith('Add ' + name + ','))
-      || [...pal.querySelectorAll('button')].find(b => b.offsetParent !== null && (b.querySelector('span')?.textContent || '').trim() === name);
+  // the studio's add-chord popover (src/components/jam/ChordPopover.tsx in the app repo)
+  const pop = document.querySelector('[role="dialog"][aria-label="Add a chord"]');
+  if (sel === 'plus') return vis.find(b => lab(b) === 'Add a chord at the end');
+  if (sel === 'box') return pop && pop.querySelector('input');
+  if (sel === 'submit') return pop && pop.querySelector('button[type="submit"]:not([disabled])');
+  if (sel.startsWith('chip:')) {
+    const name = sel.slice(5);
+    return pop && [...pop.querySelectorAll('button')].find(b => lab(b) === name || lab(b).startsWith(name + ','));
   }
   if (sel.startsWith('sel:')) { const s = [...document.querySelectorAll('select')].find(s => (s.parentElement.textContent || '').includes(sel.slice(4))); return s && s.parentElement; }
   return vis.find(b => lab(b) === sel);
@@ -170,10 +178,10 @@ async def _record(spec, site, webm, audio_only=False):
         await pg.goto(url, wait_until="networkidle", timeout=120000)
 
         await pg.add_style_tag(content="nextjs-portal{display:none!important} *{cursor:none!important}")
-        try: await pg.wait_for_selector("#palette-heading", timeout=20000)
-        except Exception: log("no 'Next chord' palette after 20 s")
+        await pg.wait_for_selector('button[aria-label="Add a chord at the end"]', timeout=20000)
         await pg.wait_for_timeout(1500)
         await pg.evaluate(JS_FIND)
+        await pg.evaluate(JS_FIT_TITLE)
         # texture: set its sound and pattern now (quietly, before the recording), and make sure it's off
         tex = d.get("texture")
         if tex:
@@ -185,12 +193,6 @@ async def _record(spec, site, webm, audio_only=False):
             if on: await pg.evaluate("(n) => window.__find(n).click()", name)
         await pg.wait_for_timeout(300)
 
-        # read the chord buttons' positions now, so the clicks can come fast (the palette doesn't move)
-        rects = {}
-        for c in spec["chords"][1:]:
-            sel = "add:" + pretty(c["name"])
-            r = await pg.evaluate(JS_RECT, sel)
-            if r: rects[sel] = r
         cap = asyncio.ensure_future(pg.evaluate(capture_js(audio_only)))
         await pg.wait_for_selector("#__cap", state="attached")
         await pg.click("#__cap", force=True)
@@ -205,11 +207,13 @@ async def _record(spec, site, webm, audio_only=False):
             if dt > 0: await asyncio.sleep(dt)
 
         async def click(sel, name, label, t, end=None, fn=None):
-            r = rects.get(sel) or await pg.evaluate(JS_RECT, sel)
+            await at(t - 0.05)   # the page may still be moving after the last click: look just before this one
+            r = await pg.evaluate(JS_RECT, sel)
             if not r:
                 labels = await pg.evaluate("() => [...document.querySelectorAll('button')].filter(b => b.offsetParent).map(b => (b.getAttribute('aria-label') || b.textContent).trim().slice(0, 30))")
                 log("buttons on the page:", " | ".join(labels))
                 raise SystemExit(f"demo: can't find {sel!r} on the page")
+            if sel == "plus": r["h"] = min(r["h"], 44)   # the button runs down beside the lines; aim at its +
             await at(t)
             cx, cy = r["x"] + r["w"] / 2, r["y"] + r["h"] / 2
             tt = await now()
@@ -220,10 +224,22 @@ async def _record(spec, site, webm, audio_only=False):
 
         # Matteo, 2026-12-03: open on the close-up of the clicks and keep it fast: click, click, click,
         # a glance at the chords, Play, zoom out, then the drums drop.
+        # Since 2026-12-21 a chord takes three clicks, as in the studio itself: +, its chip, Add.
         t = 0.8                   # a beat to settle on the close-up before the first click
         for c in spec["chords"][1:]:
-            await click("add:" + pretty(c["name"]), "chord", "+ " + pretty(c["name"]), t, t + 0.55)
-            t += 0.62
+            name = pretty(c["name"])
+            await click("plus", "plus", "", t)
+            t += 0.42             # the popover pops in (0.14 s)
+            await at(t - 0.1)
+            if await pg.evaluate(JS_RECT, "chip:" + name):
+                await click("chip:" + name, "chip", "", t)
+            else:                 # not among the key's chords: type it
+                await click("box", "chip", "", t)
+                await pg.keyboard.type(c["name"], delay=45)
+                t += 0.045 * len(c["name"]) + 0.1
+            t += 0.38
+            await click("submit", "chord", "+ " + c["name"], t, t + 0.6)   # plain # and b: the pill's font has no ♯ ♭
+            t += 0.42
         t_chords = t - 0.2        # the camera shows the new chord row
         t += 1.0
         await click("Play", "play", "PLAY", t, t + 0.9)
@@ -288,19 +304,25 @@ def ease(x):
     return 4 * x ** 3 if x < 0.5 else 1 - (-2 * x + 2) ** 3 / 2
 
 
+ADDING = ("plus", "chip", "chord")   # the three clicks that add a chord
+
+
 def keyframes(k):
     """Camera keyframes (t, zoom, cx, cy) in CSS px of the page."""
     ev = k["events"]
     ctr = lambda e: (e["rect"]["x"] + e["rect"]["w"] / 2, e["rect"]["y"] + e["rect"]["h"] / 2)
-    FULL = (1.06, VW / 2, 560)   # the full picture: title, lines, transport, the top of "Next chord"
+    FULL = (1.0, VW / 2, 560)   # the full picture: title, lines, transport
     chords = [e for e in ev if e["name"] == "chord"]
     kf = []
-    for i, e in enumerate(chords):   # close-up on each click, the camera hopping from chord to chord
-        x, y = ctr(e)
-        if i == 0: kf.append((0, 2.0, x + 40, y + 10))   # a slow push-in before the first click
-        kf += [(e["t"] - 0.38, 2.2, x, y + 10), (e["t"] + 0.1, 2.2, x, y + 10)]
+    build = [e["rect"] for e in ev if e["name"] in ADDING]
+    if build:   # building: hold on the + and its popover (they stay in place), with a slow push-in
+        x0, x1 = min(r["x"] for r in build), max(r["x"] + r["w"] for r in build)
+        y0, y1 = min(r["y"] for r in build), max(r["y"] + r["h"] for r in build)
+        x, y = (x0 + x1) / 2, (y0 + y1) / 2
+        z = min(2.2, VW / (x1 - x0 + 90), VW * WIN[3] / WIN[2] / (y1 - y0 + 90))
+        kf += [(0, 0.88 * z, x, y), (chords[-1]["t"], z, x, y)]
     cv = k.get("chords_view", chords[-1]["t"] + 0.2 if chords else 0)
-    kf += [(cv + 0.25, 1.75, 330, 380), (cv + 0.85, 1.75, 330, 380)]   # the progression they just built
+    kf += [(cv + 0.25, 1.04, VW / 2, 440), (cv + 0.85, 1.04, VW / 2, 440)]   # the whole progression they just built
     for e in ev:
         if e["name"] == "play":
             x, y = ctr(e)
@@ -445,6 +467,7 @@ def compose(webm, k, spec, out, audio=None, audio_shift=0.0):
     # cursor path: from each click it heads to the next target, arriving on the click
     ev = k["events"]
     path = [(0.0, 470.0, 760.0)]
+    rest = {e["t"]: 0.1 if e["name"] in ADDING else 0.25 for e in ev}   # how long it stays on a click
     for e in ev:
         r = e["rect"]; path.append((e["t"], r["x"] + r["w"] / 2, r["y"] + r["h"] / 2))
 
@@ -452,7 +475,7 @@ def compose(webm, k, spec, out, audio=None, audio_shift=0.0):
         x, y = path[0][1:]
         for (a, x0, y0), (b, x1, y1) in zip(path, path[1:]):
             if t >= b: x, y = x1, y1; continue
-            dep = max(a + 0.25, b - 1.6)
+            dep = max(a + rest.get(a, 0.25), b - 1.6)
             p = ease((t - dep) / (b - dep)) if t > dep else 0
             return x0 + (x1 - x0) * p, y0 + (y1 - y0) * p
         return x, y
@@ -493,11 +516,12 @@ def compose(webm, k, spec, out, audio=None, audio_shift=0.0):
         for e in ev:
             dt = t - e["t"]
             r = e["rect"]
-            if -0.15 < dt < 1.1:
+            stay = 0.08 if e["name"] in ADDING else 1.1   # the popover rearranges after each click: drop its outline at once
+            if -0.15 < dt < stay:
                 al = (dt + 0.15) / 0.15 if dt < 0 else min(1, max(0, 1 - (dt - 0.7) / 0.4))
                 x0, y0 = P(r["x"] - 6, r["y"] - 4); x1, y1 = P(r["x"] + r["w"] + 6, r["y"] + r["h"] + 4)
                 ov.rounded_rectangle([x0, y0, x1, y1], 5 * m, outline=PINK + (int(255 * al),), width=3)
-            if 0 <= dt < 0.6:
+            if 0 <= dt < (0.2 if e["name"] == "chip" else 0.6):   # after a chip click other chips slide in under it
                 px, py = P(r["x"] + r["w"] / 2, r["y"] + r["h"] / 2); rad = (10 + dt * 70) * m / 2
                 ov.ellipse([px - rad, py - rad, px + rad, py + rad], outline=PINK + (int(255 * (1 - dt / 0.6)),), width=4)
         cx, cy = cursor_at(t)
@@ -527,7 +551,7 @@ def compose(webm, k, spec, out, audio=None, audio_shift=0.0):
             lay.putalpha(lay.getchannel("A").point(lambda v: int(v * al)))
             frame.alpha_composite(lay, (0, 190))
         # callout pill under the window
-        act = [e for e in ev if e["t"] <= t <= e["end"]]
+        act = [e for e in ev if e["label"] and e["t"] <= t <= e["end"]]
         if act:
             e = act[-1]
             fi, fo = min(1, (t - e["t"]) / 0.14), min(1, (e["end"] - t) / 0.2)

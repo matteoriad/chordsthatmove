@@ -188,7 +188,8 @@ About every seventh episode (≈ two a week at two posts a day) is a demo of
 the jam tool instead of a song reel: `songs/queue/epNN-demo-<name>.json` with a `"demo"` block
 (format in the docstring of `demoreel.py`). `demoreel.py` records the live studio
 (chordsthatmove.com/jam) in headless Chrome on the GitHub runner, sound included: it starts zoomed in
-while it clicks the chords one by one in "Next chord", zooms in on Play, zooms out to the whole studio
+while it adds the chords one by one (the **+** at the end of the chord row, the chord's chip, Add; a chord
+without a chip is typed, so any chord the studio plays works), zooms in on Play, zooms out to the whole studio
 (with the one-note intro rising), then adds drums and/or a texture with a zoom on each toggle, and ends
 on a "Your next jam starts here" card. `pipeline/prepare.py` renders demos with it (a failed recording is
 logged and skipped, the other reels still render); captions and YouTube titles have a demo variant, the
@@ -196,6 +197,8 @@ weekly report a "Tool demo" format, and the app skips `-demo-` slugs on its epis
 progression, key, sound, look (`theme`), drums and texture between demos. Try one locally:
 `python3 demoreel.py render songs/queue/epNN-demo-x.json /tmp/demo.mp4` (`--site http://localhost:3000`
 for a dev server of the app).
+It finds the studio's controls by their labels (`JS_FIND`), so when the studio's chord row, popover or
+transport changes, render one demo to check. That broke it from 2026-12-09 to 2026-12-21.
 
 ## Daily audience story (since 2026-12-03)
 One Instagram story a day asks the audience one question, to learn who follows the page (guitar or keys,
