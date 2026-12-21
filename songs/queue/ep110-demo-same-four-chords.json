@@ -1,0 +1,36 @@
+{
+ "episode": 110,
+ "artist": "chords that move",
+ "accent": "#FF7AA8",
+ "handle": "@chordsthatmove",
+ "title": "One loop",
+ "key": "A minor",
+ "bpm": 88,
+ "hook": "Same four chords. Four different *songs.*",
+ "question": "Which one is yours: lush strings, neon haze, halo organ or vapor tape? 👇",
+ "chords": [
+  {
+   "name": "Am",
+   "roman": "i",
+   "bars": 0.5
+  },
+  {
+   "name": "F",
+   "roman": "VI",
+   "bars": 0.5
+  },
+  {
+   "name": "C",
+   "roman": "III",
+   "bars": 0.5
+  },
+  {
+   "name": "G",
+   "roman": "VII",
+   "bars": 0.5
+  }
+ ],
+ "demo": true,
+ "video": "ads/video/5-same-four-chords.mp4",
+ "cover_at": 3.4
+}

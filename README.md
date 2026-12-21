@@ -209,6 +209,8 @@ a second, real-time pass. Not part of the automatic posting. Needs `pip install 
 `python3 adreel.py 1-songwriter OUTDIR --site http://localhost:3222` (or `all`; `--stills 0,2,5` for a quick
 look, `--recut` to redo only text, camera and mix from the last recording). Use a production build of the app
 (`npm start`): a dev server is too slow for the sound pass.
+To post one: put the MP4 in `ads/video/` and add a queue file `epNN-demo-<name>.json` with `"demo": true`,
+`"video": "ads/video/<file>.mp4"` and `"cover_at"` (seconds); the pipeline then uses that file as it is.
 
 ## Daily audience story (since 2026-12-03)
 One Instagram story a day asks the audience one question, to learn who follows the page (guitar or keys,
