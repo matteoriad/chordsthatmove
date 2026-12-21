@@ -575,6 +575,10 @@ def compose(webm, k, spec, out, audio=None, audio_shift=0.0):
 
 
 def render(spec, out, site=SITE):
+    if spec.get("video"):   # a finished ad (adreel.py), nothing to record: "video": "ads/video/x.mp4", "cover_at": seconds
+        shutil.copyfile(os.path.join(ROOT, spec["video"]), out)
+        json.dump({"cover_at": spec.get("cover_at", 2)}, open(out + ".log.json", "w"))
+        return out
     if not chrome_path():
         subprocess.run([sys.executable, "-m", "playwright", "install", "chromium"], check=True)
     with tempfile.TemporaryDirectory() as tmp:
@@ -613,7 +617,7 @@ def render(spec, out, site=SITE):
 def cover(video, png, at=None):
     """A frame of the full picture (just after the zoom-out) as the cover."""
     k = json.load(open(video + ".log.json")) if os.path.exists(video + ".log.json") else None
-    t = at if at is not None else (k["full"] + 3.2 if k else 8)
+    t = at if at is not None else (k.get("cover_at") or k["full"] + 3.2) if k else 8
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.2f}", "-i", video, "-frames:v", "1", png], check=True)
     return png
 
