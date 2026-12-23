@@ -3,7 +3,7 @@
  "artist": "The Doors",
  "key": "A major",
  "bpm": 128,
- "episode": 112,
+ "episode": 115,
  "accent": "#FF7AA8",
  "handle": "@chordsthatmove",
  "guess": true,
@@ -11,28 +11,13 @@
  "hook_focus": 6,
  "cover_text": "A chain of chords *burning down*",
  "question": "Got it within 3 chords? Be honest 👇",
- "unison": true,
- "cut": [
-  3,
-  4,
-  5,
-  6
- ],
  "chords": [
   {
    "name": "G",
    "roman": "♭VII",
    "tag": "spark",
    "bars": 0.5,
-   "text": "*G*: no key yet. Just a spark.",
-   "notes": [
-    "G2",
-    "G3",
-    "B3",
-    "D4",
-    "G4",
-    "D5"
-   ]
+   "text": "*G*: no key yet. Just a spark."
   },
   {
    "name": "D",
@@ -40,15 +25,7 @@
    "tag": "catch",
    "bars": 0.5,
    "text": "Up to *D*. It catches.",
-   "notes": [
-    "D3",
-    "A3",
-    "D4",
-    "F#4",
-    "A4",
-    "D5"
-   ],
-   "focus": 3
+   "focus_note": "F#"
   },
   {
    "name": "F",
@@ -56,15 +33,7 @@
    "tag": "jump",
    "bars": 0.5,
    "text": "*F*: a sudden jump off the map.",
-   "notes": [
-    "F2",
-    "C4",
-    "F4",
-    "A4",
-    "C5",
-    "F5"
-   ],
-   "focus": 2
+   "focus_note": "F"
   },
   {
    "name": "Bb",
@@ -72,15 +41,7 @@
    "tag": "fourth up",
    "bars": 0.5,
    "text": "Up a fourth: *B♭*.",
-   "notes": [
-    "Bb2",
-    "Bb3",
-    "F4",
-    "Bb4",
-    "D5",
-    "F5"
-   ],
-   "focus": 1
+   "focus_note": "Bb"
   },
   {
    "name": "Eb",
@@ -88,15 +49,7 @@
    "tag": "fourth up",
    "bars": 0.5,
    "text": "Up a fourth: *E♭*. Burning down…",
-   "notes": [
-    "Eb3",
-    "Bb3",
-    "Eb4",
-    "G4",
-    "Bb4",
-    "Eb5"
-   ],
-   "focus": 2
+   "focus_note": "Eb"
   },
   {
    "name": "Ab",
@@ -104,15 +57,7 @@
    "tag": "fourth up",
    "bars": 0.5,
    "text": "Another: *A♭*. Nearly there…",
-   "notes": [
-    "Ab2",
-    "Ab3",
-    "Eb4",
-    "Ab4",
-    "C5",
-    "Eb5"
-   ],
-   "focus": 1
+   "focus_note": "Ab"
   },
   {
    "name": "A",
@@ -120,15 +65,7 @@
    "tag": "home",
    "bars": 1,
    "text": "Half step up: *A major*. Boom.",
-   "notes": [
-    "A2",
-    "A3",
-    "E4",
-    "A4",
-    "C#5",
-    "E5"
-   ],
-   "focus": 1
+   "focus_note": "A"
   },
   {
    "name": "Am7",
@@ -136,16 +73,15 @@
    "tag": "verse",
    "bars": 1,
    "text": "Into the verse: *the fuse has hit*.",
-   "ending": true,
-   "notes": [
-    "A2",
-    "A3",
-    "E4",
-    "G4",
-    "C5",
-    "E5"
-   ],
-   "focus": 4
+   "focus_note": "C",
+   "ending": true
   }
+ ],
+ "unison": true,
+ "cut": [
+  3,
+  4,
+  5,
+  6
  ]
 }

@@ -1,0 +1,119 @@
+{
+ "title": "Open road",
+ "artist": "Jam over this",
+ "key": "G major",
+ "bpm": 96,
+ "episode": 125,
+ "jam": true,
+ "stretch": 1,
+ "accent": "#FF7AA8",
+ "handle": "@chordsthatmove",
+ "hook": "Three chords, *one rebel*. Jam along.",
+ "hook_focus": 1,
+ "cover_text": "Three chords, *one rebel*.",
+ "scale": "G Mixolydian",
+ "scale_notes": [
+  "G",
+  "A",
+  "B",
+  "C",
+  "D",
+  "E",
+  "F"
+ ],
+ "loop": [
+  {
+   "name": "G",
+   "bars": 1
+  },
+  {
+   "name": "F",
+   "bars": 1
+  },
+  {
+   "name": "C",
+   "bars": 2
+  }
+ ],
+ "question": "Post your jam and tag @chordsthatmove 🎹",
+ "hashtag": "jamtrack",
+ "chords": [
+  {
+   "name": "G",
+   "roman": "I",
+   "tag": "jam",
+   "bars": 1,
+   "text": "Scale: *G Mixolydian*. Any of *G A B C D E F* works."
+  },
+  {
+   "name": "F",
+   "roman": "bVII",
+   "tag": "jam",
+   "bars": 1,
+   "text": "*F*: the rebel chord. Land on *F A C*."
+  },
+  {
+   "name": "C",
+   "roman": "IV",
+   "tag": "jam",
+   "bars": 2,
+   "text": "Over *C*, land on *C E G*."
+  },
+  {
+   "name": "G",
+   "roman": "I",
+   "tag": "jam",
+   "bars": 1,
+   "text": "Over *G*, land on *G B D*."
+  },
+  {
+   "name": "F",
+   "roman": "bVII",
+   "tag": "jam",
+   "bars": 1,
+   "text": "Over *F*, land on *F A C*."
+  },
+  {
+   "name": "C",
+   "roman": "IV",
+   "tag": "jam",
+   "bars": 2,
+   "text": "Over *C*, land on *C E G*."
+  },
+  {
+   "name": "G",
+   "roman": "I",
+   "tag": "jam",
+   "bars": 1,
+   "text": "Over *G*, land on *G B D*."
+  },
+  {
+   "name": "F",
+   "roman": "bVII",
+   "tag": "jam",
+   "bars": 1,
+   "text": "Over *F*, land on *F A C*."
+  },
+  {
+   "name": "C",
+   "roman": "IV",
+   "tag": "jam",
+   "bars": 2,
+   "text": "Your turn. *Build your own* jam → link in bio."
+  },
+  {
+   "name": "G",
+   "roman": "I",
+   "tag": "home",
+   "bars": 1,
+   "ending": true,
+   "text": "Back home. Again? *Hit replay.*"
+  }
+ ],
+ "explain": [
+  0,
+  8,
+  9
+ ],
+ "unison": true
+}

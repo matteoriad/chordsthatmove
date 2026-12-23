@@ -3,7 +3,7 @@
  "artist": "Jam over this",
  "key": "C minor",
  "bpm": 110,
- "episode": 114,
+ "episode": 116,
  "jam": true,
  "stretch": 1,
  "accent": "#FF7AA8",
@@ -44,6 +44,7 @@
   11,
   12
  ],
+ "unison": true,
  "chords": [
   {
    "name": "Cm",
@@ -241,6 +242,5 @@
     "G5"
    ]
   }
- ],
- "unison": true
+ ]
 }

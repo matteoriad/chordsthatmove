@@ -4,7 +4,7 @@
  "key": "G major",
  "bpm": 120,
  "beats_per_bar": 3,
- "episode": 113,
+ "episode": 112,
  "accent": "#FF7AA8",
  "handle": "@chordsthatmove",
  "unison": true,
@@ -26,14 +26,30 @@
    "roman": "I",
    "tag": "home",
    "bars": 1,
-   "text": "*G major*: here we go."
+   "text": "*G major*: here we go.",
+   "notes": [
+    "G2",
+    "G3",
+    "B3",
+    "D4",
+    "G4",
+    "D5"
+   ]
   },
   {
    "name": "C",
    "roman": "IV",
    "tag": "lift",
    "bars": 1,
-   "text": "*C major*: a step up."
+   "text": "*C major*: a step up.",
+   "notes": [
+    "C3",
+    "G3",
+    "C4",
+    "E4",
+    "G4",
+    "C5"
+   ]
   },
   {
    "name": "A7",
@@ -41,7 +57,15 @@
    "tag": "borrowed",
    "bars": 1,
    "text": "C rises to *C♯*: it leans into D",
-   "focus_note": "C#"
+   "notes": [
+    "A2",
+    "G3",
+    "A3",
+    "E4",
+    "A4",
+    "C#5"
+   ],
+   "focus": 5
   },
   {
    "name": "D",
@@ -49,7 +73,15 @@
    "tag": "arrive",
    "bars": 1,
    "text": "*D major*: landed.",
-   "focus_note": "D"
+   "notes": [
+    "D3",
+    "A3",
+    "D4",
+    "F#4",
+    "A4",
+    "D5"
+   ],
+   "focus": 2
   },
   {
    "name": "B7",
@@ -57,7 +89,15 @@
    "tag": "borrowed",
    "bars": 1,
    "text": "D rises to *D♯*: it leans into E minor",
-   "focus_note": "D#"
+   "notes": [
+    "B2",
+    "A3",
+    "B3",
+    "F#4",
+    "B4",
+    "D#5"
+   ],
+   "focus": 5
   },
   {
    "name": "Em",
@@ -65,28 +105,60 @@
    "tag": "arrive",
    "bars": 1,
    "text": "*E minor*: one step higher again.",
-   "focus_note": "E"
+   "notes": [
+    "E2",
+    "B3",
+    "E4",
+    "G4",
+    "B4",
+    "E5"
+   ],
+   "focus": 2
   },
   {
    "name": "C",
    "roman": "IV",
    "tag": "lift",
    "bars": 0.3333333333333333,
-   "text": "*C*."
+   "text": "*C*.",
+   "notes": [
+    "C3",
+    "C4",
+    "E4",
+    "G4",
+    "C5",
+    "G5"
+   ]
   },
   {
    "name": "D7",
    "roman": "V7",
    "tag": "pull",
    "bars": 0.6666666666666666,
-   "text": "*D7*: home next."
+   "text": "*D7*: home next.",
+   "notes": [
+    "D3",
+    "C4",
+    "D4",
+    "A4",
+    "D5",
+    "F#5"
+   ]
   },
   {
    "name": "G",
    "roman": "I",
    "tag": "home",
    "bars": 1,
-   "text": "*G*: and a happy new year."
+   "text": "*G*: and a happy new year.",
+   "notes": [
+    "G2",
+    "D4",
+    "G4",
+    "B4",
+    "D5",
+    "G5"
+   ]
   }
  ]
 }

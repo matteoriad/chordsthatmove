@@ -4,7 +4,7 @@
  "key": "E major",
  "bpm": 174,
  "beats_per_bar": 6,
- "episode": 115,
+ "episode": 114,
  "accent": "#FF7AA8",
  "handle": "@chordsthatmove",
  "unison": true,
@@ -19,15 +19,7 @@
    "roman": "I",
    "tag": "home",
    "bars": 1,
-   "text": "*E major*: the verse ends.",
-   "notes": [
-    "E2",
-    "B3",
-    "E4",
-    "G#4",
-    "B4",
-    "E5"
-   ]
+   "text": "*E major*: the verse ends."
   },
   {
    "name": "C#m",
@@ -35,60 +27,28 @@
    "tag": "kneel",
    "bars": 1,
    "text": "B rises to *C♯*: the room goes quiet",
-   "notes": [
-    "C#3",
-    "G#3",
-    "C#4",
-    "E4",
-    "G#4",
-    "C#5"
-   ],
-   "focus": 2
+   "focus_note": "C#"
   },
   {
    "name": "G#m",
    "roman": "iii",
    "tag": "lower",
    "bars": 1,
-   "text": "*G♯ minor*: deeper.",
-   "notes": [
-    "G#2",
-    "G#3",
-    "B3",
-    "D#4",
-    "G#4",
-    "D#5"
-   ]
+   "text": "*G♯ minor*: deeper."
   },
   {
    "name": "F#m",
    "roman": "ii",
    "tag": "lower",
    "bars": 1,
-   "text": "*F♯ minor*: still kneeling.",
-   "notes": [
-    "F#2",
-    "C#4",
-    "F#4",
-    "A4",
-    "C#5",
-    "F#5"
-   ]
+   "text": "*F♯ minor*: still kneeling."
   },
   {
    "name": "C#m",
    "roman": "vi",
    "tag": "kneel",
    "bars": 1,
-   "text": "*C♯ minor* again.",
-   "notes": [
-    "C#3",
-    "G#3",
-    "C#4",
-    "E4",
-    "G#4",
-    "C#5"
-   ]
+   "text": "*C♯ minor* again."
   },
   {
    "name": "E/B",
@@ -96,15 +56,7 @@
    "tag": "rise",
    "bars": 1,
    "text": "Bass drops to *B*: the breath before the high note",
-   "notes": [
-    "B2",
-    "B3",
-    "E4",
-    "G#4",
-    "B4",
-    "E5"
-   ],
-   "focus": 1
+   "focus_note": "B"
   },
   {
    "name": "B7",
@@ -112,15 +64,7 @@
    "tag": "pull",
    "bars": 1,
    "text": "*B7*: here it comes.",
-   "notes": [
-    "B2",
-    "B3",
-    "D#4",
-    "A4",
-    "B4",
-    "F#5"
-   ],
-   "focus": 3
+   "focus_note": "A"
   }
  ]
 }

@@ -1,0 +1,80 @@
+{
+ "title": "Fix You",
+ "artist": "Coldplay",
+ "key": "E♭ major",
+ "bpm": 69,
+ "episode": 124,
+ "accent": "#FF7AA8",
+ "handle": "@chordsthatmove",
+ "unison": true,
+ "hook": "The iii chord: *comfort with a crack*",
+ "hook_focus": 1,
+ "cover_text": "E♭ to Gm: *comfort with a crack*",
+ "question": "Organ, piano or guitar: how did you learn this one? 👇",
+ "hashtag": "fixyou",
+ "chords": [
+  {
+   "name": "Eb",
+   "roman": "I",
+   "tag": "home",
+   "bars": 1,
+   "text": "*E♭ major*: warm, safe, home.",
+   "notes": [
+    "Eb3",
+    "Bb3",
+    "Eb4",
+    "G4",
+    "Bb4",
+    "Eb5"
+   ]
+  },
+  {
+   "name": "Gm/D",
+   "roman": "iii",
+   "tag": "mediant",
+   "bars": 1,
+   "text": "*Gm*: E♭ slips to *D*. Still warm, but cracked.",
+   "notes": [
+    "D3",
+    "G3",
+    "D4",
+    "G4",
+    "Bb4",
+    "D5"
+   ],
+   "focus": 2
+  },
+  {
+   "name": "Cm",
+   "roman": "vi",
+   "tag": "relative minor",
+   "bars": 1,
+   "text": "*C minor*: now you feel it.",
+   "notes": [
+    "C3",
+    "G3",
+    "C4",
+    "Eb4",
+    "G4",
+    "C5"
+   ],
+   "focus": 2
+  },
+  {
+   "name": "Bb",
+   "roman": "V",
+   "tag": "lift",
+   "bars": 1,
+   "text": "*B♭*: hold on, it's coming home.",
+   "notes": [
+    "Bb2",
+    "Bb3",
+    "D4",
+    "F4",
+    "Bb4",
+    "F5"
+   ],
+   "focus": 3
+  }
+ ]
+}

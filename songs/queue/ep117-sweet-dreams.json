@@ -3,13 +3,14 @@
  "artist": "Eurythmics",
  "key": "C minor",
  "bpm": 126,
- "episode": 116,
+ "episode": 117,
  "accent": "#FF7AA8",
  "handle": "@chordsthatmove",
  "hook": "Three chords that sound like *a trap*",
  "hook_focus": 2,
  "cover_text": "One note that *locks the loop*",
  "question": "Synth people: which sound would you use for this? 👇",
+ "unison": true,
  "chords": [
   {
    "name": "Cm",
@@ -58,6 +59,5 @@
    ],
    "focus": 2
   }
- ],
- "unison": true
+ ]
 }
