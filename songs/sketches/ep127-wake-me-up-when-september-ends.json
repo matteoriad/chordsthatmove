@@ -1,0 +1,79 @@
+{
+ "title": "Wake Me Up When September Ends",
+ "artist": "Green Day",
+ "key": "G major",
+ "bpm": 105,
+ "episode": 127,
+ "accent": "#FF7AA8",
+ "handle": "@chordsthatmove",
+ "unison": true,
+ "guess": true,
+ "hook": "C, then *C minor*: summer's over",
+ "hook_focus": 5,
+ "cover_text": "One note down: *the light goes out*",
+ "question": "Which chord gave it away for you? 👇",
+ "cut": [
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "chords": [
+  {
+   "name": "G",
+   "roman": "I",
+   "tag": "home",
+   "bars": 1,
+   "text": "*G major*: quiet, picked, alone."
+  },
+  {
+   "name": "G/F#",
+   "roman": "I/7",
+   "tag": "falling bass",
+   "bars": 1,
+   "text": "The bass steps down to *F♯*.",
+   "focus_note": "F#"
+  },
+  {
+   "name": "Em7",
+   "roman": "vi7",
+   "tag": "relative minor",
+   "bars": 1,
+   "text": "*E minor*: memories.",
+   "focus_note": "E"
+  },
+  {
+   "name": "G/D",
+   "roman": "I/5",
+   "tag": "falling bass",
+   "bars": 1,
+   "text": "Still falling: *D* in the bass.",
+   "focus_note": "D"
+  },
+  {
+   "name": "C",
+   "roman": "IV",
+   "tag": "warmth",
+   "bars": 1,
+   "text": "*C major*: warm, for one more bar.",
+   "focus_note": "C"
+  },
+  {
+   "name": "Cm",
+   "roman": "iv",
+   "tag": "borrowed",
+   "bars": 1,
+   "text": "E sinks to *E♭*: the light goes out",
+   "focus_note": "Eb"
+  },
+  {
+   "name": "G",
+   "roman": "I",
+   "tag": "home",
+   "bars": 2,
+   "text": "Home, but *it doesn't feel the same*.",
+   "focus_note": "D"
+  }
+ ]
+}

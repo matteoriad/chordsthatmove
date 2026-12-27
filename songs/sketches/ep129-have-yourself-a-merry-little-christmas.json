@@ -3,7 +3,7 @@
  "artist": "Judy Garland",
  "key": "C major",
  "bpm": 72,
- "episode": 113,
+ "episode": 129,
  "accent": "#FF7AA8",
  "handle": "@chordsthatmove",
  "unison": true,
@@ -12,22 +12,13 @@
  "cover_text": "*One sad chord* in December",
  "question": "Did you get it before the reveal? Be honest 👇",
  "hashtag": "haveyourselfamerrylittlechristmas",
- "guess": true,
  "chords": [
   {
    "name": "C",
    "roman": "I",
    "tag": "home",
    "bars": 0.5,
-   "text": "*C major*: warm and bright.",
-   "notes": [
-    "C3",
-    "G3",
-    "C4",
-    "E4",
-    "G4",
-    "C5"
-   ]
+   "text": "*C major*: warm and bright."
   },
   {
    "name": "Am7",
@@ -35,15 +26,7 @@
    "tag": "sad twin",
    "bars": 0.5,
    "text": "G climbs one step: *the smile wavers*",
-   "notes": [
-    "A2",
-    "G3",
-    "A3",
-    "E4",
-    "A4",
-    "C5"
-   ],
-   "focus": 2
+   "focus_note": "A"
   },
   {
    "name": "Dm7",
@@ -51,15 +34,7 @@
    "tag": "turnaround",
    "bars": 0.5,
    "text": "*D minor*: still wistful.",
-   "notes": [
-    "D3",
-    "A3",
-    "C4",
-    "F4",
-    "A4",
-    "D5"
-   ],
-   "focus": 3
+   "focus_note": "F"
   },
   {
    "name": "G7",
@@ -67,15 +42,8 @@
    "tag": "pull",
    "bars": 0.5,
    "text": "*G7* pulls home. Round again.",
-   "notes": [
-    "G2",
-    "G3",
-    "B3",
-    "F4",
-    "G4",
-    "D5"
-   ],
-   "focus": 2
+   "focus_note": "B"
   }
- ]
+ ],
+ "guess": true
 }

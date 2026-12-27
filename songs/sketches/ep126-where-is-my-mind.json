@@ -1,0 +1,48 @@
+{
+ "title": "Where Is My Mind?",
+ "artist": "Pixies",
+ "key": "E major",
+ "bpm": 81,
+ "episode": 126,
+ "accent": "#FF7AA8",
+ "handle": "@chordsthatmove",
+ "unison": true,
+ "hook": "One *B♯* and the floor drops",
+ "hook_focus": 2,
+ "cover_text": "One *wrong note*, perfectly placed",
+ "question": "First heard it in Fight Club? Be honest 👇",
+ "chords": [
+  {
+   "name": "E",
+   "roman": "I",
+   "tag": "home",
+   "bars": 1,
+   "text": "*E major*: loud, bright, steady."
+  },
+  {
+   "name": "C#m",
+   "roman": "vi",
+   "tag": "relative minor",
+   "bars": 1,
+   "text": "*C♯ minor*: the haze rolls in.",
+   "focus_note": "C#"
+  },
+  {
+   "name": "G#",
+   "roman": "V/vi",
+   "tag": "secondary dominant",
+   "bars": 1,
+   "text": "*G♯ major*, not minor: B♯ tilts the floor",
+   "focus_note": "B#"
+  },
+  {
+   "name": "A",
+   "roman": "IV",
+   "tag": "loop",
+   "bars": 1,
+   "text": "*A major*: back up, and around again.",
+   "focus_note": "A"
+  }
+ ],
+ "hashtag": "pixies"
+}
