@@ -2390,5 +2390,25 @@
    "via": "chrome",
    "posted_at": "2026-12-28"
   }
+ },
+ {
+  "episode": 118,
+  "slug": "ep118-hotel-california-rr",
+  "title": "Hotel California",
+  "via": "chrome",
+  "instagram": "skipped",
+  "posted_at": "2026-12-28T17:12:23+00:00",
+  "tiktok": {
+   "publish_id": "7724403505808559382",
+   "url": "https://www.tiktok.com/@chordsthatmove/video/7724403505808559382",
+   "via": "chrome",
+   "posted_at": "2026-12-28T17:12:23+00:00"
+  },
+  "youtube": {
+   "id": "he54zsocvl0",
+   "url": "https://youtube.com/shorts/he54zsocvl0",
+   "via": "chrome",
+   "posted_at": "2026-12-28T17:12:23+00:00"
+  }
  }
 ]
