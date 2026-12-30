@@ -1,0 +1,56 @@
+{
+ "title": "Good Riddance",
+ "artist": "Green Day",
+ "key": "G major",
+ "bpm": 96,
+ "episode": 134,
+ "accent": "#FF7AA8",
+ "handle": "@chordsthatmove",
+ "unison": true,
+ "hook": "Two fingers *never leave the strings*",
+ "hook_focus": 1,
+ "cover_text": "*Two fingers*, never moving",
+ "question": "How old were you when you learned this one? 👇",
+ "hashtag": "goodriddance",
+ "chords": [
+  {
+   "name": "G",
+   "roman": "I",
+   "tag": "home",
+   "bars": 2,
+   "text": "*G*: ring and pinky on D and G, up top.",
+   "notes": [
+    "G2",
+    "B2",
+    "D3",
+    "G3",
+    "D4",
+    "G4"
+   ]
+  },
+  {
+   "name": "Cadd9",
+   "roman": "IV",
+   "tag": "anchor",
+   "bars": 1,
+   "text": "*Cadd9*: the bass moves, the top two stay.",
+   "focus_note": "C",
+   "notes": [
+    "C2",
+    "C3",
+    "E3",
+    "G3",
+    "D4",
+    "G4"
+   ]
+  },
+  {
+   "name": "D",
+   "roman": "V",
+   "tag": "lift",
+   "bars": 1,
+   "text": "*D*: the anchor lets go, then back to G.",
+   "focus_note": "F#"
+  }
+ ]
+}

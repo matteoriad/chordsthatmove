@@ -1,0 +1,180 @@
+{
+ "title": "Zero gravity",
+ "artist": "Jam over this",
+ "key": "C major",
+ "bpm": 88,
+ "episode": 136,
+ "jam": true,
+ "stretch": 1,
+ "accent": "#FF7AA8",
+ "handle": "@chordsthatmove",
+ "unison": true,
+ "hook": "Two chords, *zero gravity*. Jam along.",
+ "hook_focus": 1,
+ "cover_text": "Two chords, *zero gravity*.",
+ "scale": "C Lydian",
+ "scale_notes": [
+  "C",
+  "D",
+  "E",
+  "F#",
+  "G",
+  "A",
+  "B"
+ ],
+ "loop": [
+  {
+   "name": "Cmaj7",
+   "bars": 1
+  },
+  {
+   "name": "D",
+   "bars": 1
+  }
+ ],
+ "question": "Post your jam and tag @chordsthatmove 🎹",
+ "hashtag": "jamtrack",
+ "explain": [
+  0,
+  7,
+  8
+ ],
+ "chords": [
+  {
+   "name": "Cmaj7",
+   "roman": "I",
+   "tag": "jam",
+   "bars": 1,
+   "text": "Scale: *C Lydian*. Any of *C D E F♯ G A B* works.",
+   "notes": [
+    "C3",
+    "G3",
+    "B3",
+    "E4",
+    "G4",
+    "C5"
+   ]
+  },
+  {
+   "name": "D",
+   "roman": "II",
+   "tag": "lydian",
+   "bars": 1,
+   "text": "D over C: its *F♯* makes it float.",
+   "notes": [
+    "D3",
+    "A3",
+    "D4",
+    "F#4",
+    "A4",
+    "D5"
+   ]
+  },
+  {
+   "name": "Cmaj7",
+   "roman": "I",
+   "tag": "jam",
+   "bars": 1,
+   "text": "Over *Cmaj7*, land on *C E G B*.",
+   "notes": [
+    "C3",
+    "G3",
+    "B3",
+    "E4",
+    "G4",
+    "C5"
+   ]
+  },
+  {
+   "name": "D",
+   "roman": "II",
+   "tag": "lydian",
+   "bars": 1,
+   "text": "Over *D*, land on *D F♯ A*.",
+   "notes": [
+    "D3",
+    "A3",
+    "D4",
+    "F#4",
+    "A4",
+    "D5"
+   ]
+  },
+  {
+   "name": "Cmaj7",
+   "roman": "I",
+   "tag": "jam",
+   "bars": 1,
+   "text": "Over *Cmaj7*, land on *C E G B*.",
+   "notes": [
+    "C3",
+    "G3",
+    "B3",
+    "E4",
+    "G4",
+    "C5"
+   ]
+  },
+  {
+   "name": "D",
+   "roman": "II",
+   "tag": "lydian",
+   "bars": 1,
+   "text": "Over *D*, land on *D F♯ A*.",
+   "notes": [
+    "D3",
+    "A3",
+    "D4",
+    "F#4",
+    "A4",
+    "D5"
+   ]
+  },
+  {
+   "name": "Cmaj7",
+   "roman": "I",
+   "tag": "jam",
+   "bars": 1,
+   "text": "Over *Cmaj7*, land on *C E G B*.",
+   "notes": [
+    "C3",
+    "G3",
+    "B3",
+    "E4",
+    "G4",
+    "C5"
+   ]
+  },
+  {
+   "name": "D",
+   "roman": "II",
+   "tag": "lydian",
+   "bars": 1,
+   "text": "Your turn. *Build your own* jam → link in bio.",
+   "notes": [
+    "D3",
+    "A3",
+    "D4",
+    "F#4",
+    "A4",
+    "D5"
+   ]
+  },
+  {
+   "name": "Cmaj7",
+   "roman": "I",
+   "tag": "home",
+   "bars": 1,
+   "ending": true,
+   "text": "Back home. Again? *Hit replay.*",
+   "notes": [
+    "C3",
+    "G3",
+    "B3",
+    "E4",
+    "G4",
+    "C5"
+   ]
+  }
+ ]
+}

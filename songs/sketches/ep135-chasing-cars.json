@@ -1,0 +1,48 @@
+{
+ "title": "Chasing Cars",
+ "artist": "Snow Patrol",
+ "key": "A major",
+ "bpm": 104,
+ "episode": 135,
+ "accent": "#FF7AA8",
+ "handle": "@chordsthatmove",
+ "unison": true,
+ "guess": true,
+ "max_seconds": 17,
+ "hook": "Three major chords. *Still it aches.*",
+ "hook_focus": 2,
+ "cover_text": "*No minor chord*. Still sad.",
+ "question": "Got it within 3 chords? Be honest 👇",
+ "chords": [
+  {
+   "name": "A",
+   "roman": "I",
+   "tag": "home",
+   "bars": 1,
+   "text": "*A major*: plain, warm, close."
+  },
+  {
+   "name": "E/G#",
+   "roman": "V",
+   "tag": "climb",
+   "bars": 1,
+   "text": "The bass slips to *G♯*: one step down.",
+   "focus_note": "G#"
+  },
+  {
+   "name": "D",
+   "roman": "IV",
+   "tag": "backs off",
+   "bars": 1,
+   "text": "*D* after E: the five backs off, no fight.",
+   "focus_note": "D"
+  },
+  {
+   "name": "A",
+   "roman": "I",
+   "tag": "home",
+   "bars": 1,
+   "text": "Home, *without ever arriving*."
+  }
+ ]
+}

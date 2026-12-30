@@ -1,0 +1,43 @@
+{
+ "episode": 133,
+ "artist": "chords that move",
+ "accent": "#FF7AA8",
+ "handle": "@chordsthatmove",
+ "unison": true,
+ "title": "Victory loop",
+ "key": "C major",
+ "bpm": 100,
+ "hook": "Two borrowed chords. *Instant victory.*",
+ "question": "Which game or movie ending does this remind you of? 👇",
+ "chords": [
+  {
+   "name": "C",
+   "roman": "I",
+   "bars": 1
+  },
+  {
+   "name": "Ab",
+   "roman": "bVI",
+   "bars": 1
+  },
+  {
+   "name": "Bb",
+   "roman": "bVII",
+   "bars": 1
+  }
+ ],
+ "demo": {
+  "key": "C-major",
+  "sound": "supersaw",
+  "theme": "graph",
+  "drums": "groove",
+  "texture": {
+   "pattern": "pulse",
+   "sound": "sample:tex-synth"
+  },
+  "order": [
+   "drums",
+   "texture"
+  ]
+ }
+}

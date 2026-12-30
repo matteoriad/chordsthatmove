@@ -1,0 +1,105 @@
+{
+ "title": "Stand By Me",
+ "artist": "Ben E. King",
+ "key": "A major",
+ "bpm": 118,
+ "episode": 132,
+ "accent": "#FF7AA8",
+ "handle": "@chordsthatmove",
+ "unison": true,
+ "guess": true,
+ "platforms": [
+  "tiktok",
+  "youtube"
+ ],
+ "hook": "Four chords, *one famous bass line*",
+ "hook_focus": 1,
+ "cover_text": "*One bass line*, four chords",
+ "question": "Did you get it before the reveal? Be honest 👇",
+ "cut": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "chords": [
+  {
+   "name": "A",
+   "roman": "I",
+   "tag": "home",
+   "bars": 2,
+   "text": "*A major*: the bass walks root, third, fifth.",
+   "notes": [
+    "A2",
+    "A3",
+    "C#4",
+    "E4",
+    "A4",
+    "E5"
+   ]
+  },
+  {
+   "name": "F#m",
+   "roman": "vi",
+   "tag": "relative minor",
+   "bars": 2,
+   "text": "The bass drops to *F♯*. Same walk, darker.",
+   "notes": [
+    "F#2",
+    "C#4",
+    "F#4",
+    "A4",
+    "C#5",
+    "F#5"
+   ],
+   "focus": 2
+  },
+  {
+   "name": "D",
+   "roman": "IV",
+   "tag": "lift",
+   "bars": 1,
+   "text": "*D* lifts it. Half the time, twice the hope.",
+   "notes": [
+    "D3",
+    "A3",
+    "D4",
+    "F#4",
+    "A4",
+    "D5"
+   ],
+   "focus": 2
+  },
+  {
+   "name": "E",
+   "roman": "V",
+   "tag": "tension",
+   "bars": 1,
+   "text": "*G♯* in the E pulls it home.",
+   "notes": [
+    "E2",
+    "B3",
+    "E4",
+    "G#4",
+    "B4",
+    "E5"
+   ],
+   "focus": 3
+  },
+  {
+   "name": "A",
+   "roman": "I",
+   "tag": "home",
+   "bars": 2,
+   "text": "Home again. *Every single time.*",
+   "notes": [
+    "A2",
+    "A3",
+    "E4",
+    "A4",
+    "C#5",
+    "E5"
+   ]
+  }
+ ]
+}

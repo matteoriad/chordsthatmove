@@ -1,0 +1,47 @@
+{
+ "title": "What's Up",
+ "artist": "4 Non Blondes",
+ "key": "A major",
+ "bpm": 134,
+ "episode": 131,
+ "accent": "#FF7AA8",
+ "handle": "@chordsthatmove",
+ "unison": true,
+ "hook": "Three chords that *never find an answer*",
+ "hook_focus": 2,
+ "cover_text": "Three chords, *no answer*",
+ "question": "Capo 2 with G, Am, C: is that how you learned it? 👇",
+ "hashtag": "whatsup",
+ "chords": [
+  {
+   "name": "A",
+   "roman": "I",
+   "tag": "home",
+   "bars": 2,
+   "text": "*A major*: wide open, hopeful."
+  },
+  {
+   "name": "Bm",
+   "roman": "ii",
+   "tag": "question",
+   "bars": 2,
+   "text": "*B minor*: the barre chord you feared at 15.",
+   "focus_note": "B"
+  },
+  {
+   "name": "D",
+   "roman": "IV",
+   "tag": "no five",
+   "bars": 2,
+   "text": "*D*, not E: the answer never comes.",
+   "focus_note": "A"
+  },
+  {
+   "name": "A",
+   "roman": "I",
+   "tag": "home",
+   "bars": 2,
+   "text": "Back to A, *still asking*."
+  }
+ ]
+}
